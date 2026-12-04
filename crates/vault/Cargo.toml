@@ -1,0 +1,27 @@
+[package]
+name = "eyrax-vault"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+argon2 = { version = "0.5.3", features = ["zeroize"] }
+chacha20poly1305 = "0.10.1"
+getrandom = "0.3"
+data-encoding = "2"
+hmac = "0.12.1"
+sha1 = "0.10.6"
+sha2 = "0.10.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+rcgen = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[features]
+sync-local-test = []

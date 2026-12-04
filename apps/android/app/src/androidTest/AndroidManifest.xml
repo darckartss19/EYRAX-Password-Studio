@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider android:name="studio.eyrax.android.UnavailableDocumentProvider"
+            android:authorities="studio.eyrax.android.test.fault"
+            android:exported="true"
+            android:permission="studio.eyrax.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    </application>
+</manifest>

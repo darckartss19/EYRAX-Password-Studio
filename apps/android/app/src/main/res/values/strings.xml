@@ -1,0 +1,28 @@
+<resources>
+    <string name="master_too_short">La frase maestra es demasiado corta. Usa una frase larga de varias palabras.</string>
+    <string name="master_too_long">La frase maestra es demasiado larga. Acórtala antes de continuar.</string>
+    <string name="processing">Procesando…</string>
+    <string name="phrases_mismatch">Las frases no coinciden.</string>
+    <string name="passwords_mismatch">Las contraseñas no coinciden.</string>
+    <string name="allow_symbols">Permitir símbolos</string>
+    <string name="references_error">Introduce tres referencias y una longitud de 20 a 64.</string>
+    <string name="show_password">Mostrar contraseña</string>
+    <string name="confirm_changed">Ya cambié esta contraseña en el sitio y confirmo guardarla.</string>
+    <string name="invalid_file">Usa un nombre simple terminado en .eyrax, sin carpetas.</string>
+    <string name="unavailable">La sesión no está disponible. Cierra y vuelve a abrir la aplicación.</string>
+    <string name="operation_failed">No se pudo completar la operación.</string>
+    <string name="document_picker_unavailable">No hay un selector de documentos disponible en este dispositivo.</string>
+    <string name="trash_moved">Entrada enviada a la papelera. Guarda una copia para conservar el cambio.</string>
+    <string name="trash_restored">Entrada restaurada. Guarda una copia para conservar el cambio.</string>
+    <string name="trash_purged">Entrada eliminada de esta copia. Los respaldos anteriores se conservan.</string>
+    <string name="confirm_purge_entry">Entiendo que esta copia dejará de permitir restaurar la entrada.</string>
+    <plurals name="audit_accounts">
+        <item quantity="one">Auditoría local · %d cuenta</item>
+        <item quantity="other">Auditoría local · %d cuentas</item>
+    </plurals>
+    <string name="confirm_totp_configuration">He revisado los datos del autenticador.</string>
+    <string name="confirm_totp_removal">Entiendo que debo conservar otro método de acceso.</string>
+    <string name="show_totp_code">Mostrar código</string>
+    <string name="totp_configured">Autenticador guardado. Guarda una copia para conservar el cambio.</string>
+    <string name="totp_removed">Autenticador retirado de esta copia. Los respaldos anteriores se conservan.</string>
+</resources>

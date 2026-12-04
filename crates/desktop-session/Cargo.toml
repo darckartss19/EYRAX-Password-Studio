@@ -1,0 +1,20 @@
+[package]
+name = "eyrax-desktop-session"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+eyrax-vault = { path = "../vault" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+data-encoding = "2"
+serde_json = "1"
+time = { version = "0.3.55", features = ["parsing", "formatting"] }
+rcgen = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[dev-dependencies]
+eyrax-vault = { path = "../vault", features = ["sync-local-test"] }
+tempfile = "3"

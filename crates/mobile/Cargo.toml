@@ -1,0 +1,25 @@
+[package]
+name = "eyrax-mobile"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+uniffi = { version = "=0.32.2", default-features = false }
+eyrax-desktop-session = { path = "../desktop-session" }
+thiserror = "2"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+bindgen = ["uniffi/cli", "uniffi/cargo-metadata"]
+
+[[bin]]
+name = "eyrax-mobile-bindgen"
+path = "src/bin/bindgen.rs"
+required-features = ["bindgen"]

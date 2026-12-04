@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EYRAX · Contexto</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <p class="eyebrow">EYRAX PASSWORD STUDIO</p>
+  <h1>Revisar esta pestaña</h1>
+  <button id="open-review-window" type="button">Abrir ventana de revisión</button>
+  <p id="review-window-status" role="status" aria-live="polite">La ventana de revisión permanece abierta al cambiar al escritorio.</p>
+  <p>Prototipo de entrega con aprobación del propietario. Utiliza únicamente datos ficticios.</p>
+  <button id="review" type="button">Revisar origen HTTPS</button>
+  <p id="status" role="status" aria-live="polite">Pulsa Revisar para comprobar el documento principal.</p>
+  <output id="origin" aria-label="Origen revisado"></output>
+  <button id="verify" type="button" disabled>Comprobar que sigue vigente</button>
+  <p class="note">La revisión caduca a los 30 segundos. No acredita que el sitio sea legítimo.</p>
+  <button id="inspect-form" type="button" disabled>Revisar formulario de acceso</button>
+  <p id="form-status" role="status" aria-live="polite">Revisa primero el origen de la pestaña.</p>
+  <output id="form-destination" aria-label="Destino del formulario revisado"></output>
+  <button id="host" type="button">Comprobar host diagnóstico</button>
+  <p id="host-status" role="status" aria-live="polite">No conectado. Esta prueba no abre la bóveda.</p>
+  <h2>Puente emparejado</h2>
+  <p class="note">ID de esta extensión:</p><output id="extension-id"></output>
+  <p class="note">Mantén abierto el diálogo de emparejamiento en escritorio. El host debe estar preparado para el ID de esta extensión.</p>
+  <form id="pairing-form">
+    <label for="pairing-input">Paquete privado del escritorio</label>
+    <input id="pairing-input" type="password" required maxlength="16384" autocomplete="off" spellcheck="false">
+    <p class="note">Contiene una clave del canal. Se borra al enviar o cerrar; no se guarda para futuras consultas.</p>
+    <button id="pairing-submit" type="submit">Comprobar puente emparejado</button>
+    <button id="request-submit" type="submit" value="request" disabled>Enviar solicitud al escritorio</button>
+    <button id="request-cancel" type="submit" value="cancel" disabled>Cancelar solicitud enviada</button>
+    <button id="request-collect" type="submit" value="collect" disabled hidden>Recoger y rellenar en el sitio</button>
+  </form>
+  <p id="pairing-status" role="status" aria-live="polite">Sin comprobar. Revisa cada solicitud en el escritorio antes de autorizar.</p>
+  <p class="note">Revisa el origen y el formulario, envía la solicitud y apruébala en el escritorio. Recoger y rellenar lleva el foco al sitio original; la extensión no envía el formulario. Pega de nuevo el paquete privado para cada operación. La solicitud caduca a los 30 segundos; cerrar esta ventana pierde su referencia local y no confirma una cancelación.</p>
+</main>
+<script type="module" src="popup.mjs"></script>
+</html>

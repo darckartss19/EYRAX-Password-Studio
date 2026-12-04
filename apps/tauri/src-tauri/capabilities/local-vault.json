@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "local-vault",
+  "description": "Solo la ventana local principal accede a la sesión de bóveda.",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-dispatch"]
+}

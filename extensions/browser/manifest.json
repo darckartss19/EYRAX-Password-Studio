@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "EYRAX · Pruebas de contexto",
+  "version": "0.6.0",
+  "description": "Prototipo experimental: entrega única al formulario HTTPS con aprobación del propietario. Solo datos ficticios.",
+  "permissions": ["activeTab", "scripting", "nativeMessaging"],
+  "action": { "default_popup": "popup.html", "default_title": "Revisar contexto con EYRAX" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

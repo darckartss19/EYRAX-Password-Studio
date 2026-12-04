@@ -1,0 +1,73 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EYRAX Invitaciones de solo lectura",
+    "version": "0.1.0",
+    "description": "Disponible con ConnectionStrings__Shares. El cliente cifra la copia y entrega el código por separado. La revocación y el vencimiento impiden nuevas descargas."
+  },
+  "security": [{ "bearer": [] }],
+  "paths": {
+    "/v1/shares/{id}": {
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+      ],
+      "put": {
+        "operationId": "publishShare",
+        "description": "Solo el propietario de la bóveda puede publicar. Un identificador usado no se reutiliza, incluso tras la revocación.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ShareRequest" } } }
+        },
+        "responses": {
+          "201": { "description": "Invitación publicada" },
+          "400": { "description": "Cuerpo o campos inválidos" },
+          "401": { "description": "Identidad no autorizada" },
+          "409": { "description": "Publicación rechazada por propiedad, destinatario, vigencia o identificador en uso" },
+          "413": { "description": "Cuerpo superior al límite HTTP" },
+          "429": { "description": "Límite de solicitudes alcanzado" }
+        }
+      },
+      "get": {
+        "operationId": "downloadShare",
+        "description": "El invitado designado recibe la copia cifrada. El acceso no concede permisos sobre la bóveda original.",
+        "responses": {
+          "200": {
+            "description": "Copia cifrada",
+            "headers": { "Cache-Control": { "schema": { "const": "no-store" } } },
+            "content": { "application/octet-stream": {} }
+          },
+          "401": { "description": "Identidad no autorizada" },
+          "404": { "description": "Invitación inexistente, vencida, revocada o asignada a otra cuenta" },
+          "429": { "description": "Límite de solicitudes alcanzado" }
+        }
+      },
+      "delete": {
+        "operationId": "revokeShare",
+        "description": "El propietario corta futuras descargas. Las copias ya descargadas siguen en poder del invitado.",
+        "responses": {
+          "204": { "description": "Invitación revocada" },
+          "401": { "description": "Identidad no autorizada" },
+          "404": { "description": "Invitación inexistente, ya revocada o perteneciente a otro propietario" },
+          "429": { "description": "Límite de solicitudes alcanzado" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "ShareRequest": {
+        "type": "object",
+        "required": ["vaultId", "recipient", "envelope", "expiresAt"],
+        "properties": {
+          "vaultId": { "type": "string", "format": "uuid" },
+          "recipient": { "type": "string", "format": "uuid", "description": "Identificador sub del invitado, distinto del propietario." },
+          "envelope": { "type": "string", "contentEncoding": "base64", "minLength": 4, "maxLength": 1398104, "description": "Copia cifrada de hasta 1 048 576 bytes al decodificar." },
+          "expiresAt": { "type": "string", "format": "date-time", "description": "Instante futuro con un máximo de siete días desde la publicación." }
+        }
+      }
+    }
+  }
+}
