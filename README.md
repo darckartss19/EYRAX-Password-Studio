@@ -46,3 +46,13 @@ Dentro de la demo, escribe `lista` para ver los IDs. `guardar` publica en el des
 - [Formato local](contracts/vault-local-v1.md) y [contrato propuesto de sincronización](contracts/sync-v1.openapi.json)
 
 El núcleo y su demo están en `crates/vault`; el puente de escritorio, en `crates/desktop-session`. Los clientes y servicios implementados tienen sus instrucciones y límites en cada carpeta. `apps/android` contiene los enlaces Kotlin iniciales y su script reproducible.
+
+
+## Estado del proyecto
+
+Este proyecto de código abierto está en fase de pruebas.
+
+## Licencia
+
+El código del proyecto se publica bajo la [licencia MIT](LICENSE).
+Los scripts y el JAR de Gradle Wrapper conservan la [licencia Apache 2.0](apps/android/gradle/wrapper/LICENSE-Gradle.txt).
