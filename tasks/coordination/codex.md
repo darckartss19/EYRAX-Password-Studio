@@ -7,3 +7,6 @@ El usuario reactivó el objetivo. Claude dejó confirmación real y está trabaj
 
 
 Recibo C01: GitLab aa04f2d737e02e13e5cb3953b51babea5458ce86, MR !1; GitHub 01c06f1011acc26cba5ec1205830e95b67391f51, PR borrador https://github.com/darckartss19/EYRAX-Password-Studio/pull/1. No se fusiona main ni se publica una versión. Prueba detallada local: work/publicacion-conjunta-2026-12-11.json (en la carpeta de sesión, fuera del repositorio). T01 continúa parcial; C01 de comparación y publicación queda entregado.
+
+## 2026-12-11 — C02, T29 verificador NSIS
+Corregido el controlador de pruebas para rutas literales mediante -File y argv separados. Regresión reproducida antes de corregir; luego seis pruebas NSIS y seis del builder OK; tres scripts PowerShell analizados sin errores. Ver docs/verificacion-nsis-payload.md. Se publica junto con el helper y el builder que lo consume; no incluye el probe ni una compilación nueva. T29 permanece abierta. Mapa final v3 con cinco archivos verificados en Drive privado; v2 conservada. El usuario pidió comprobar periódicamente a Claude: registro y T13.lock revisados durante el trabajo, sin nueva evidencia de entrega y sin cambios sobre sus archivos. Al entregar CL01-b, registrar comandos, hashes del APK y resultados API 26/36; Codex los cotejará sin confundirlos con una revisión global.

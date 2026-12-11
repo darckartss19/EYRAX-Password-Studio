@@ -77,6 +77,7 @@ try {
         & $cli bundle --debug --ci --target x86_64-pc-windows-msvc --bundles nsis --config $profile --config $override
         if ($LASTEXITCODE) { throw 'Falló la creación o firma del instalador.' }
         & (Join-Path $PSScriptRoot 'verify-windows-manifest.ps1') -Executable $executable
+        $payloadInfo = & (Join-Path $PSScriptRoot 'verify-nsis-payload.ps1') -ReferenceExecutable $executable
     } finally { Pop-Location }
     $bundleDir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/debug/bundle/nsis'
     $installers = @(Get-ChildItem -LiteralPath $bundleDir -File -Filter '*.exe' | Where-Object { $_.Name -like "*_${Version}_*" })
@@ -96,7 +97,7 @@ try {
     $verification = $verificationOutput | ConvertFrom-Json
     if (!$verification.signatureVerified -or !$verification.modifiedBytesRejected -or $verification.version -ne $Version) { throw 'Verificación del instalador incompleta.' }
     $verification | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $destination 'signature-verification.json') -Encoding utf8NoBOM
-    $receipt = [pscustomobject]@{testOnly=$true;version=$Version;target='x86_64-pc-windows-msvc';profile='debug';identifier='studio.eyrax.passwords.pruebas';cli=$toolVersion;installer=$name;sha256=(Get-FileHash -LiteralPath (Join-Path $destination $name) -Algorithm SHA256).Hash;authenticode=(Get-AuthenticodeSignature -LiteralPath $installer).Status.ToString();signatureCryptographicallyVerified=$true;modifiedBytesRejected=$true;installed=$false;channelPublished=$false;sourceSnapshot=$stage;filesCopied=$copied.Count}
+    $receipt = [pscustomobject]@{testOnly=$true;version=$Version;target='x86_64-pc-windows-msvc';profile='debug';identifier='studio.eyrax.passwords.pruebas';cli=$toolVersion;installer=$name;sha256=(Get-FileHash -LiteralPath (Join-Path $destination $name) -Algorithm SHA256).Hash;payloadNsisSha256=$payloadInfo.ExpectedNsisSHA256;payloadReferenceSha256=$payloadInfo.ReferenceSHA256;payloadBytes=$payloadInfo.Bytes;authenticode=(Get-AuthenticodeSignature -LiteralPath $installer).Status.ToString();signatureCryptographicallyVerified=$true;modifiedBytesRejected=$true;installed=$false;channelPublished=$false;sourceSnapshot=$stage;filesCopied=$copied.Count}
     $receipt | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $destination 'build-receipt.json') -Encoding utf8NoBOM
     $receipt
 } finally {
