@@ -33,7 +33,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T27 | F11 | Completar importación/exportación por proveedor sin dependencia externa. | Formatos, duplicados, límites, error y reversibilidad. |
 | T28 | F11 | Cerrar conectores adicionales solo con alcance/permisos definidos. | Desconexión preserva bóveda; sin secretos transmitidos por defecto. |
 | T29 | F12 | Verificada en este equipo: instalación A → B → desinstalación. | [Hash de carga útil NSIS, registro y bóveda intacta/reabrible](../docs/verificacion-ciclo-instalador.md). |
-| T30 | F12 | Resolver observación de accesos directos/instancia abierta y aprobar cierre. | Reproducción controlada, sin cerrar sesiones ajenas o perder cambios. |
+| T30 | F12 | Control /NS verificado; causa del episodio inicial y cierre de revisión pendientes. | [Comparación con/sin /NS, limpieza y datos conservados](../docs/verificacion-opciones-instalador.md). |
 | T31 | F12 | Publicar y verificar canal privado GitLab con firma de producción. | Descarga real, permisos individuales, firma/versión y rechazo de alteraciones. |
 | T32 | F12 | Integrar aprobación de actualización y recuperación en clientes. | Cancelación, fallo, reinicio seguro y continuidad de datos. |
 | T33 | F13 | Ejecutar matriz integrada de beta con los paquetes candidatos. | Máquina limpia, teléfono físico y escenarios de pérdida/recuperación. |

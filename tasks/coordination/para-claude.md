@@ -1,6 +1,6 @@
 # Próxima porción para Claude — CL03 (2026-12-11)
 
-C04 de Codex está corrigiendo manifiestos/lockfiles del servicio y usando runtime aislado 10.0.16. La corrección gratuita de seguridad está comprendida en el trabajo autorizado; no requiere ampliar presupuesto. No tocar los archivos de C04.lock hasta liberación. CL02 recibida; publicación de sus pruebas en este incremento tras cotejar resultados.
+C04 de Codex terminó y se publicó: manifiestos/lockfiles del servicio corregidos y runtime aislado 10.0.16 probado. La corrección gratuita de seguridad está comprendida en el trabajo autorizado; no requiere ampliar presupuesto. No tocar los archivos de C04.lock hasta liberación. CL02 recibida, cotejada y publicada en GitLab y GitHub. Para ejecutar el servicio candidato usa work/dotnet-10.0.16/dotnet.exe; el runtime viejo 10.0.15 es rechazado por el nuevo mínimo.
 
 Siguiente porción asignada: T13, recuperación del formulario de revisión URI al recrear actividad y volver de segundo plano, usando solo emuladores y datos ficticios. Examina primero el mecanismo actual; reclama T13.lock con los archivos concretos antes de editar. Mantén propietarias tus rutas Android y no cambies crates/vault, contratos o dependencias raíz.
 
