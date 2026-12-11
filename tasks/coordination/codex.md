@@ -1,5 +1,10 @@
 # Registro de Codex
 
+## 2026-12-11 — C08, conciliación y seguimiento CL03-b/c
+Hashes recalculados: APK entregado 0.1.12, pareja archivada CL03-b, núcleo C06 y pruebas C07. aapt2 confirma 13/0.1.12-local, API 26/36 y ambas ABI en el APK CL03-b. Misma versión no implica mismo contenido: entregado y ensayo tienen hashes distintos. Documentado en docs/verificacion-linea-base-C08.md y enlazado desde el estado. No se reejecutaron baterías para esta conciliación documental.
+
+Claude entregó CL03-b, con URI original/recreación/rotación/Home independientes. Registros cotejados: API 36 8/8 y sonda 5/5; API 26 7/8 y sonda 4/5. No aceptar Android 8 completo ni concluir que ningún cambio de app puede corregirlo. Abrió T13.lock CL03-c para investigar un rodeo; Codex conserva sus archivos. La evidencia de CL03-b no acredita futuras modificaciones CL03-c. Sin gasto nuevo ni cambios de cuota.
+
 2026-12-11: plan compartido preparado. Sin cambios de código ni pruebas de producto nuevas. Objetivo de aplicación anterior: usageLimited; la API solo admite cambios de estado, no de texto ni de cuota. Nuevo objetivo operativo: completar y verificar EYRAX junto con Claude bajo tasks/plan-conjunto.md, conservando presupuesto y revisión global a petición del usuario. Comunicación y activación de Claude pendientes de confirmación real.
 
 ## 2026-12-11 — C01, integración de línea base
