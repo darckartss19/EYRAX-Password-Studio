@@ -1,5 +1,7 @@
 # EYRAX Password Studio · Beta en desarrollo
 
+Seguridad del servicio: [dependencia y runtime .NET 10.0.16 corregidos y probados localmente](docs/verificacion-seguridad-dotnet.md). La entrega de Claude sobre lectura concedida está integrada; el aviso inicial de su informe queda actualizado por esta verificación. No equivale a un despliegue de producción.
+
 Avance verificado del 11 de diciembre: [ciclo instalado A → B → desinstalación](docs/verificacion-ciclo-instalador.md), con bóveda ficticia conservada; [Android 0.1.12 de Claude](docs/verificacion-android-totp-uri-apk.md), importación URI TOTP probada en API 26/36 y paquete cotejado por Codex. Esto actualiza las referencias históricas de versiones siguientes; la beta y el canal de producción siguen pendientes.
 
 Trabajo conjunto: [reparto Codex/Claude](tasks/plan-conjunto.md), [instrucciones para Claude](CLAUDE.md) y [línea base de integración](docs/EYRAX_Linea_Base_2026-12-11.md). Cada autor mantiene archivos asignados en la misma carpeta; la revisión global se realiza a petición del usuario.
