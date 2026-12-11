@@ -1,5 +1,9 @@
 # EYRAX Password Studio · Beta en desarrollo
 
+Trabajo conjunto: [reparto Codex/Claude](tasks/plan-conjunto.md), [instrucciones para Claude](CLAUDE.md) y [línea base de integración](docs/EYRAX_Linea_Base_2026-12-11.md). Cada autor mantiene archivos asignados en la misma carpeta; la revisión global se realiza a petición del usuario.
+
+Entrega de documentación del 11 de diciembre de 2026: [plan completo de trabajo](tasks/plan.md), [36 tareas de cierre](tasks/todo.md) y [estado revisado por requisito](docs/EYRAX_Estado_2026-12-11.md). El [mapa y los archivos de consulta](https://drive.google.com/drive/folders/191U46CtZpfPzX9AycBEnkcMiaWvBVJz4) tienen una versión nueva en Drive privado, con contenido y permisos verificados. Estos documentos distinguen resultados históricos y ensayos incompletos; no declaran cerrada la beta.
+
 Corrección del 3 de diciembre: [creación y reapertura verificadas](docs/verificacion-creacion-boveda.md), con validación de frase antes del selector y ruta del archivo guardado.
 
 Comprobaciones adicionales: [empaquetador GNU ejecutado de principio a fin](docs/verificacion-empaquetador-tauri.md) y [67 coordenadas Maven únicas cotejadas sin avisos conocidos devueltos](docs/verificacion-android-dependencias.md). No cambia el APK ni se sustituyen los ZIP anteriores.
@@ -46,13 +50,3 @@ Dentro de la demo, escribe `lista` para ver los IDs. `guardar` publica en el des
 - [Formato local](contracts/vault-local-v1.md) y [contrato propuesto de sincronización](contracts/sync-v1.openapi.json)
 
 El núcleo y su demo están en `crates/vault`; el puente de escritorio, en `crates/desktop-session`. Los clientes y servicios implementados tienen sus instrucciones y límites en cada carpeta. `apps/android` contiene los enlaces Kotlin iniciales y su script reproducible.
-
-
-## Estado del proyecto
-
-Este proyecto de código abierto está en fase de pruebas.
-
-## Licencia
-
-El código del proyecto se publica bajo la [licencia MIT](LICENSE).
-Los scripts y el JAR de Gradle Wrapper conservan la [licencia Apache 2.0](apps/android/gradle/wrapper/LICENSE-Gradle.txt).

@@ -581,6 +581,74 @@ fn ipc_totp_uri_review_excludes_seed_and_requires_explicit_approval() {
 }
 
 #[test]
+fn qr_native_reader_returns_hidden_input_without_mutating_the_vault() {
+    let folder = tempfile::tempdir().unwrap();
+    let mut session = Session::default();
+    session
+        .create(
+            &folder.path().join("initial.eyrax"),
+            b"master-fictitious-qr-only",
+        )
+        .unwrap();
+    let id = session
+        .add_login("Synthetic QR", "alice", "", "synthetic-password")
+        .unwrap();
+    let before = session.summary().unwrap().revision;
+    let fixture =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../tests/fixtures/totp-public.png");
+    let output = read_totp_qr(&session, id, &fixture).unwrap();
+    assert!(output.value.starts_with("otpauth://totp/Example:alice?"));
+    assert_eq!(session.summary().unwrap().revision, before);
+    assert!(session.totp_at(id, 59).is_err());
+    assert!(session
+        .configure_totp_uri(id, &output.value, false)
+        .is_err());
+    assert_eq!(session.summary().unwrap().revision, before);
+    assert!(read_totp_qr(&session, id + 100, &fixture).is_err());
+    let invalid = folder.path().join("private-name.png");
+    std::fs::write(&invalid, b"invalid synthetic image").unwrap();
+    let error = match read_totp_qr(&session, id, &invalid) {
+        Err(error) => error,
+        Ok(_) => panic!("Invalid image accepted"),
+    };
+    assert!(!error.contains("private-name"));
+    session.lock(true).unwrap();
+    assert!(read_totp_qr(&session, id, &fixture).is_err());
+}
+
+#[test]
+fn qr_ipc_rejects_paths_and_missing_entries_before_native_picker() {
+    for value in [
+        json!({"action":"read_totp_qr","id":1,"path":"untrusted.png"}),
+        json!({"action":"read_totp_qr","id":1,"uri":"untrusted"}),
+    ] {
+        assert!(serde_json::from_value::<DesktopAction>(value).is_err());
+    }
+    let folder = tempfile::tempdir().unwrap();
+    let mut session = Session::default();
+    session
+        .create(
+            &folder.path().join("initial.eyrax"),
+            b"master-fictitious-qr-only",
+        )
+        .unwrap();
+    let app = mock_builder()
+        .manage(Arc::new(Mutex::new(session)))
+        .invoke_handler(tauri::generate_handler![dispatch])
+        .build(tauri::generate_context!())
+        .unwrap();
+    let window = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
+        .build()
+        .unwrap();
+    assert!(send(
+        &window,
+        "http://tauri.localhost",
+        json!({"action":"read_totp_qr","id":999})
+    )
+    .is_err());
+}
+
+#[test]
 fn parameterless_requests_do_not_accept_paths_or_credentials() {
     for action in [
         "audit",
