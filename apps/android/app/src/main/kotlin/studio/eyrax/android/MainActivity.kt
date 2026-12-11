@@ -26,6 +26,7 @@ import studio.eyrax.core.EntryBrowser
 import studio.eyrax.core.MobileTrashEntry
 import studio.eyrax.core.MobileAuditFinding
 import studio.eyrax.core.MobileTotpCode
+import studio.eyrax.core.MobileTotpUriReview
 import studio.eyrax.core.TotpCountdown
 import studio.eyrax.core.MasterPhraseError
 import studio.eyrax.core.masterPhraseError
@@ -344,6 +345,7 @@ class MainActivity : ComponentActivity() {
             button(content, "Introducir contraseña manual") { replacementDialog(entry) }
             button(content, "Historial de contraseñas") { submit({ it.passwordHistory(entry.id) }, success = { historyDialog(entry, it) }) }
             button(content, if (entry.totp) "Reemplazar autenticador TOTP" else "Configurar autenticador TOTP") { configureTotpDialog(entry) }
+            button(content, "Importar TOTP desde URI") { totpUriDialog(entry) }
             if (entry.totp) {
                 button(content, "Consultar código TOTP") { submit({ vault -> vault.userActivity(); vault.totpAt(entry.id, currentTotpTime()) }, success = { totpDialog(entry, it) }) }
                 button(content, "Quitar autenticador TOTP") { removeTotpDialog(entry) }
@@ -533,6 +535,45 @@ class MainActivity : ComponentActivity() {
                     val selectedPeriod = period.selectedItem.toString().toUInt()
                     dialog.dismiss()
                     submit({ it.configureTotp(entry.id, key, selectedAlgorithm, selectedDigits, selectedPeriod, true) }, { key.fill(0) }, success = { status.setText(R.string.totp_configured) })
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    // Bytes are built and wiped on the worker; the String itself can't be wiped, same as the seed field.
+    private fun <T> withUri(uri: String, use: (ByteArray) -> T): T {
+        val bytes = uri.encodeToByteArray()
+        try { return use(bytes) } finally { bytes.fill(0) }
+    }
+
+    private fun totpUriDialog(entry: MobileEntry) {
+        val body = column()
+        text(body, "${entry.title}\n${entry.username}\n${entry.url}", 16f)
+        text(body, "Pega un URI otpauth://totp/… del servicio. Primero se revisan sus datos; nada se guarda hasta que confirmes. Usa únicamente datos ficticios durante las pruebas.", 14f)
+        val uri = field(body, "URI otpauth", true, limit = 2048)
+        form("Importar TOTP desde URI", body, "Revisar URI") { dialog ->
+            val value = uri.text.toString(); dialog.dismiss()
+            submit({ vault -> withUri(value) { vault.reviewTotpUri(entry.id, it) } }, success = { totpUriReviewDialog(entry, value, it) })
+        }
+    }
+
+    private fun totpUriReviewDialog(entry: MobileEntry, uri: String, review: MobileTotpUriReview) {
+        val body = column()
+        text(body, "${entry.title}\n${entry.username}\n${entry.url}", 16f)
+        text(body, getString(R.string.totp_uri_review, review.issuer.ifBlank { "—" }, review.account.ifBlank { "—" }, review.algorithm, review.digits.toString(), review.period.toString()), 16f)
+        text(body, "Proveedor y cuenta los escribe quien generó el URI. Comprueba que corresponden a esta cuenta. Guardar reemplaza el autenticador actual de esta entrada.", 14f)
+        val confirmed = CheckBox(this).apply { setText(R.string.confirm_totp_configuration); minHeight = dp(48) }; body.addView(confirmed)
+        val dialog = AlertDialog.Builder(this).setTitle("Revisar TOTP").setView(ScrollView(this).apply { addView(body) })
+            .setNegativeButton("Cancelar", null).setPositiveButton("Guardar TOTP", null).create()
+        track(dialog, body)
+        dialog.setOnShowListener {
+            val accept = dialog.getButton(AlertDialog.BUTTON_POSITIVE); accept.isEnabled = false
+            confirmed.setOnCheckedChangeListener { _, checked -> accept.isEnabled = checked }
+            accept.setOnClickListener {
+                if (confirmed.isChecked) {
+                    dialog.dismiss()
+                    submit({ vault -> withUri(uri) { vault.configureTotpUri(entry.id, it, true) } }, success = { status.setText(R.string.totp_configured) })
                 }
             }
         }

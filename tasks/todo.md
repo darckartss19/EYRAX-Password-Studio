@@ -1,6 +1,6 @@
 # EYRAX — Lista de trabajo del plan 2026-12-11
 
-Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referencia de alcance, dependencias y comprobaciones: [plan completo](plan.md). Las casillas indican cierre de aceptación, no mera existencia de código. Todas las siguientes tareas tienen trabajo o validación pendiente.
+Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referencia de alcance, dependencias y comprobaciones: [plan completo](plan.md). Las casillas indican cierre de aceptación, no mera existencia de código. Las tareas pendientes conservan sus condiciones de cierre; las verificadas se identifican con evidencia y alcance.
 
 | ID | Fase | Tarea y condición de cierre | Comprobación |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T09 | F3 | Cerrar propuestas/confirmación/guardado en escritorio y móvil. | Cancelación, obsolescencia, reanudación y aprobación nativa. |
 | T10 | F4 | Cerrar respaldo y recuperación gráfica sin sobrescritura. | Frase errónea, archivo alterado y destinos existentes. |
 | T11 | F4 | Validar USB real y restauración en otro equipo. | Retirada de unidad, dos copias y pérdida del equipo original. |
-| T12 | F5 | Integrar cambios móviles y regenerar ABI/enlaces/APK juntos. | Cotejo de versiones y hashes de bibliotecas y APK. |
+| T12 | F5 | Verificada entrega Android 0.1.12: puente, ABI, enlaces y APK regenerados juntos. | [Fuente, símbolos, hashes y pruebas cotejados](../docs/verificacion-android-totp-uri-apk.md); teléfono físico corresponde a T14. |
 | T13 | F5 | Completar URI/QR y ciclo de vida/documentos en Android. | Instrumentación API 26/36 con motor real. |
 | T14 | F5 | Homologar en teléfono ARM64 físico y actualización de APK. | Instalación, pausa, reinicio, restauración y firma estable. |
 | T15 | F6 | Integrar identidad real y autorización/entrega de claves por dispositivo. | OIDC/HTTPS real, alta y revocación verificadas. |
@@ -32,7 +32,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T26 | F10 | Homologar navegadores adicionales del alcance inicial. | Evidencia separada por navegador y versión. |
 | T27 | F11 | Completar importación/exportación por proveedor sin dependencia externa. | Formatos, duplicados, límites, error y reversibilidad. |
 | T28 | F11 | Cerrar conectores adicionales solo con alcance/permisos definidos. | Desconexión preserva bóveda; sin secretos transmitidos por defecto. |
-| T29 | F12 | Terminar ensayo instalación A → B → desinstalación. | Hash de carga útil NSIS, registro y bóveda intacta/reabrible. |
+| T29 | F12 | Verificada en este equipo: instalación A → B → desinstalación. | [Hash de carga útil NSIS, registro y bóveda intacta/reabrible](../docs/verificacion-ciclo-instalador.md). |
 | T30 | F12 | Resolver observación de accesos directos/instancia abierta y aprobar cierre. | Reproducción controlada, sin cerrar sesiones ajenas o perder cambios. |
 | T31 | F12 | Publicar y verificar canal privado GitLab con firma de producción. | Descarga real, permisos individuales, firma/versión y rechazo de alteraciones. |
 | T32 | F12 | Integrar aprobación de actualización y recuperación en clientes. | Cancelación, fallo, reinicio seguro y continuidad de datos. |

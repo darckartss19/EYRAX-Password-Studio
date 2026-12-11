@@ -504,7 +504,7 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Logging.EventLog
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MainActivity` connect `Vault` to `bindgen.rs`, `lib.rs`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **What connects `eyrax-mobile`, `eyrax-studio-tauri`, `eyrax-vault` to the rest of the system?**
   _156 weakly-connected nodes found - possible missing edges._
 - **Should `EyraxWindow` be split into smaller, more focused modules?**

@@ -1,5 +1,7 @@
 # EYRAX Password Studio — Estado y listado de avance
 
+Actualización posterior a la línea base: [ciclo instalado A → B → desinstalación verificado](verificacion-ciclo-instalador.md), sin cambios en la bóveda ficticia. [Android 0.1.12 de Claude](verificacion-android-totp-uri-apk.md) añade importación URI y aporta cinco escenarios por emulador API 26/36; pendientes teléfono físico, actualización de APK y ciclo de vida de la revisión. El inventario original que sigue se conserva como punto de partida; estos dos informes actualizan esas entregas.
+
 Fecha de corte: 11 de diciembre de 2026. Este informe se preparó revisando documentos, fuente, recibos y registros disponibles. Las baterías citadas son históricas por incremento, principalmente del 6 de diciembre; no se ejecutaron de nuevo para escribir este informe.
 
 ## Lectura rápida

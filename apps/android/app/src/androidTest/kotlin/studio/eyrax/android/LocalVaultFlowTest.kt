@@ -175,6 +175,60 @@ class LocalVaultFlowTest {
     }
 
     @Test
+    fun totpUriIsReviewedBeforeSavingAndCancelLeavesNoAuthenticator() {
+        assertTrue("Synthetic emulator only", Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as VaultApplication
+        app.worker.submit { app.vault.lock(true) }.get()
+        val master = "frase-ficticia-totp-uri-android"
+        // RFC 6238 public seed with 8 digits / 15 s so referenceTotp() applies.
+        val uri = "otpauth://totp/Example%3Aalice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example&digits=8&period=15"
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitFor("Crear bóveda vacía")
+            enter("Nombre de archivo", "totp-uri-${System.nanoTime()}.eyrax")
+            enter("Frase maestra", master)
+            enter("Repite la frase solo para crear", master)
+            click("Crear bóveda vacía")
+            waitFor("Añadir entrada")
+            click("Añadir entrada")
+            enter("Título", "Cuenta URI")
+            enter("Usuario", "alice")
+            enter("Sitio HTTPS", "https://example.invalid")
+            enter("Contraseña ficticia", "ficticia-uri")
+            click("Añadir")
+            waitFor("Importar TOTP desde URI")
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", "otpauth://totp/x?secret=AAAA")
+            click("Revisar URI")
+            waitFor("Importar TOTP desde URI")
+            onView(withText("Revisar TOTP")).check(doesNotExist())
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", uri)
+            assertSecret("URI otpauth", uri)
+            click("Revisar URI")
+            waitFor("Proveedor: Example")
+            waitFor("Cuenta: alice")
+            waitFor("Dígitos: 8")
+            waitFor("Periodo: 15 s")
+            onView(withText("Guardar TOTP")).check(matches(not(isEnabled())))
+            systemBack()
+            waitFor("Importar TOTP desde URI")
+            onView(withText("Consultar código TOTP")).check(doesNotExist())
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", uri)
+            click("Revisar URI")
+            waitFor("Proveedor: Example")
+            click("He revisado los datos del autenticador.")
+            click("Guardar TOTP")
+            waitFor("Autenticador guardado.")
+            click("Consultar código TOTP")
+            waitFor("Validez restante:")
+            assertCurrentTotp()
+            click("Cerrar")
+        }
+        app.worker.submit { app.vault.lock(true) }.get()
+    }
+
+    @Test
     fun localAuditIsPrivateReadOnlyAndCanOpenAnAccountOutsideTheSearch() {
         assertTrue("Synthetic emulator only", Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -471,7 +525,24 @@ class LocalVaultFlowTest {
                 }
             }
     }
-    private fun enter(label: String, value: String) { field(label).perform(scrollControl(), replaceText(value)); androidx.test.espresso.Espresso.closeSoftKeyboard() }
+    private fun enter(label: String, value: String) {
+        field(label).perform(scrollControl(), replaceText(value))
+        onView(isRoot()).perform(object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isRoot()
+            override fun getDescription() = "hide keyboard and wait for its actual visibility, not a stale IME callback"
+            override fun perform(ui: UiController, view: View) {
+                val manager = view.context.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                manager.hideSoftInputFromWindow(view.windowToken, 0)
+                val deadline = android.os.SystemClock.uptimeMillis() + 5000
+                do {
+                    ui.loopMainThreadForAtLeast(50)
+                    val insets = androidx.core.view.ViewCompat.getRootWindowInsets(view)
+                    if (insets != null && !insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())) return
+                } while (android.os.SystemClock.uptimeMillis() < deadline)
+                throw AssertionError("The keyboard remained visible after requesting dismissal")
+            }
+        })
+    }
     private fun click(text: String) { onView(withText(text)).perform(scrollControl(), click()) }
     private fun descendants(view: View): Sequence<View> = sequence {
         yield(view)

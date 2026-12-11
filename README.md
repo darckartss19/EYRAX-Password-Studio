@@ -1,5 +1,7 @@
 # EYRAX Password Studio · Beta en desarrollo
 
+Avance verificado del 11 de diciembre: [ciclo instalado A → B → desinstalación](docs/verificacion-ciclo-instalador.md), con bóveda ficticia conservada; [Android 0.1.12 de Claude](docs/verificacion-android-totp-uri-apk.md), importación URI TOTP probada en API 26/36 y paquete cotejado por Codex. Esto actualiza las referencias históricas de versiones siguientes; la beta y el canal de producción siguen pendientes.
+
 Trabajo conjunto: [reparto Codex/Claude](tasks/plan-conjunto.md), [instrucciones para Claude](CLAUDE.md) y [línea base de integración](docs/EYRAX_Linea_Base_2026-12-11.md). Cada autor mantiene archivos asignados en la misma carpeta; la revisión global se realiza a petición del usuario.
 
 Entrega de documentación del 11 de diciembre de 2026: [plan completo de trabajo](tasks/plan.md), [36 tareas de cierre](tasks/todo.md) y [estado revisado por requisito](docs/EYRAX_Estado_2026-12-11.md). El [mapa y los archivos de consulta](https://drive.google.com/drive/folders/191U46CtZpfPzX9AycBEnkcMiaWvBVJz4) tienen una versión nueva en Drive privado, con contenido y permisos verificados. Estos documentos distinguen resultados históricos y ensayos incompletos; no declaran cerrada la beta.

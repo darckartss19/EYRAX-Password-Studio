@@ -1,5 +1,7 @@
 # EYRAX Password Studio — Plan completo de trabajo
 
+Actualización de ejecución: T12 (entrega Android 0.1.12) y T29 (ensayo instalado local) tienen evidencia en [lista de tareas](todo.md). Las descripciones de punto de partida se conservan como línea base; no implican que esos dos incrementos sigan pendientes. T13–T14 y T30–T32 conservan sus límites.
+
 Versión: 2026-12-11, revisión 1. Coordinación e integración: Codex; ejecución conjunta con Claude según [plan conjunto](plan-conjunto.md). Este documento ordena el trabajo pendiente; no declara completada la beta ni sustituye la especificación RF-01 a RF-12.
 
 ## Objetivo y límites que deben conservarse
