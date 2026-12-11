@@ -175,6 +175,156 @@ class LocalVaultFlowTest {
     }
 
     @Test
+    fun totpUriIsReviewedBeforeSavingAndCancelLeavesNoAuthenticator() {
+        assertTrue("Synthetic emulator only", Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as VaultApplication
+        app.worker.submit { app.vault.lock(true) }.get()
+        val master = "frase-ficticia-totp-uri-android"
+        // RFC 6238 public seed with 8 digits / 15 s so referenceTotp() applies.
+        val uri = "otpauth://totp/Example%3Aalice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example&digits=8&period=15"
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitFor("Crear bóveda vacía")
+            enter("Nombre de archivo", "totp-uri-${System.nanoTime()}.eyrax")
+            enter("Frase maestra", master)
+            enter("Repite la frase solo para crear", master)
+            click("Crear bóveda vacía")
+            waitFor("Añadir entrada")
+            click("Añadir entrada")
+            enter("Título", "Cuenta URI")
+            enter("Usuario", "alice")
+            enter("Sitio HTTPS", "https://example.invalid")
+            enter("Contraseña ficticia", "ficticia-uri")
+            click("Añadir")
+            waitFor("Importar TOTP desde URI")
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", "otpauth://totp/x?secret=AAAA")
+            click("Revisar URI")
+            waitFor("Importar TOTP desde URI")
+            onView(withText("Revisar TOTP")).check(doesNotExist())
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", uri)
+            assertSecret("URI otpauth", uri)
+            click("Revisar URI")
+            waitFor("Proveedor: Example")
+            waitFor("Cuenta: alice")
+            waitFor("Dígitos: 8")
+            waitFor("Periodo: 15 s")
+            onView(withText("Guardar TOTP")).check(matches(not(isEnabled())))
+            systemBack()
+            waitFor("Importar TOTP desde URI")
+            onView(withText("Consultar código TOTP")).check(doesNotExist())
+            click("Importar TOTP desde URI")
+            enter("URI otpauth", uri)
+            click("Revisar URI")
+            waitFor("Proveedor: Example")
+            click("He revisado los datos del autenticador.")
+            click("Guardar TOTP")
+            waitFor("Autenticador guardado.")
+            click("Consultar código TOTP")
+            waitFor("Validez restante:")
+            assertCurrentTotp()
+            click("Cerrar")
+        }
+        app.worker.submit { app.vault.lock(true) }.get()
+    }
+
+    private val reviewMaster = "frase-ficticia-totp-uri-ciclo"
+    // RFC 6238 public seed with 8 digits / 15 s so referenceTotp() applies.
+    private val reviewUri = "otpauth://totp/Example%3Aalice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example&digits=8&period=15"
+
+    private fun openConfirmedUriReview() {
+        click("Importar TOTP desde URI")
+        enter("URI otpauth", reviewUri)
+        assertSecret("URI otpauth", reviewUri)
+        click("Revisar URI")
+        waitFor("Proveedor: Example")
+        click("He revisado los datos del autenticador.")
+        onView(withText("Guardar TOTP")).check(matches(isEnabled()))
+    }
+
+    /** Own synthetic vault per case: a confirmed but unsaved review meets [event]; then the vault must still work. */
+    private fun uriReviewLifecycle(cleanup: () -> Unit = {}, event: (ActivityScenario<MainActivity>) -> Unit) {
+        assertTrue("Synthetic emulator only", Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as VaultApplication
+        app.worker.submit { app.vault.lock(true) }.get()
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                waitFor("Crear bóveda vacía")
+                enter("Nombre de archivo", "totp-uri-ciclo-${System.nanoTime()}.eyrax")
+                enter("Frase maestra", reviewMaster)
+                enter("Repite la frase solo para crear", reviewMaster)
+                click("Crear bóveda vacía")
+                waitFor("Añadir entrada")
+                click("Añadir entrada")
+                enter("Título", "Cuenta URI ciclo")
+                enter("Usuario", "alice")
+                enter("Sitio HTTPS", "https://example.invalid")
+                enter("Contraseña ficticia", "ficticia-uri-ciclo")
+                click("Añadir")
+                waitFor("Importar TOTP desde URI")
+                openConfirmedUriReview()
+                event(scenario)
+                assertUriReviewDiscarded(scenario, reviewMaster)
+                openConfirmedUriReview()
+                click("Guardar TOTP")
+                waitFor("Autenticador guardado.")
+                click("Consultar código TOTP")
+                waitFor("Validez restante:")
+                assertCurrentTotp()
+                click("Cerrar")
+            }
+        } finally {
+            cleanup()
+            app.worker.submit { app.vault.lock(true) }.get()
+        }
+    }
+
+    /** ActivityScenario.recreate(): client-side Activity.recreate() in the same process; not process death. */
+    @Test
+    fun uriReviewIsDiscardedOnActivityRecreate() = uriReviewLifecycle { it.recreate() }
+
+    /** Real configuration change through the system relaunch path. */
+    @Test
+    fun uriReviewIsDiscardedOnRotation() {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        uriReviewLifecycle(cleanup = {
+            automation.setRotation(android.app.UiAutomation.ROTATION_FREEZE_0)
+            automation.setRotation(android.app.UiAutomation.ROTATION_UNFREEZE)
+        }) { scenario ->
+            var before: MainActivity? = null
+            scenario.onActivity { before = it }
+            automation.setRotation(android.app.UiAutomation.ROTATION_FREEZE_90)
+            val deadline = android.os.SystemClock.uptimeMillis() + 15000
+            var current: MainActivity? = before
+            while (current === before && android.os.SystemClock.uptimeMillis() < deadline) {
+                android.os.SystemClock.sleep(100)
+                scenario.onActivity { current = it }
+            }
+            assertNotSame("Rotation must relaunch the activity", before, current)
+        }
+    }
+
+    /** Real launcher Home, then return to the same task. */
+    @Test
+    fun uriReviewIsDiscardedOnHomeAndReturn() = uriReviewLifecycle { scenario ->
+        var runningTaskId = -1
+        scenario.onActivity { runningTaskId = it.taskId }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val taskManager = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+        val originalTask = taskManager.appTasks.single { taskIdentity(it) == runningTaskId }
+        val home = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent KEYCODE_HOME")
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(home).use { it.readBytes() }
+        val backgroundDeadline = android.os.SystemClock.uptimeMillis() + 10000
+        while (scenario.state != Lifecycle.State.CREATED && android.os.SystemClock.uptimeMillis() < backgroundDeadline) android.os.SystemClock.sleep(50)
+        assertEquals("The real launcher must put the vault in the background", Lifecycle.State.CREATED, scenario.state)
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        originalTask.moveToFront()
+        val foregroundDeadline = android.os.SystemClock.uptimeMillis() + 10000
+        while (scenario.state != Lifecycle.State.RESUMED && android.os.SystemClock.uptimeMillis() < foregroundDeadline) android.os.SystemClock.sleep(50)
+        assertEquals("Returning to the existing task must resume the tracked activity", Lifecycle.State.RESUMED, scenario.state)
+    }
+
+    @Test
     fun localAuditIsPrivateReadOnlyAndCanOpenAnAccountOutsideTheSearch() {
         assertTrue("Synthetic emulator only", Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -471,7 +621,24 @@ class LocalVaultFlowTest {
                 }
             }
     }
-    private fun enter(label: String, value: String) { field(label).perform(scrollControl(), replaceText(value)); androidx.test.espresso.Espresso.closeSoftKeyboard() }
+    private fun enter(label: String, value: String) {
+        field(label).perform(scrollControl(), replaceText(value))
+        onView(isRoot()).perform(object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isRoot()
+            override fun getDescription() = "hide keyboard and wait for its actual visibility, not a stale IME callback"
+            override fun perform(ui: UiController, view: View) {
+                val manager = view.context.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                manager.hideSoftInputFromWindow(view.windowToken, 0)
+                val deadline = android.os.SystemClock.uptimeMillis() + 5000
+                do {
+                    ui.loopMainThreadForAtLeast(50)
+                    val insets = androidx.core.view.ViewCompat.getRootWindowInsets(view)
+                    if (insets != null && !insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())) return
+                } while (android.os.SystemClock.uptimeMillis() < deadline)
+                throw AssertionError("The keyboard remained visible after requesting dismissal")
+            }
+        })
+    }
     private fun click(text: String) { onView(withText(text)).perform(scrollControl(), click()) }
     private fun descendants(view: View): Sequence<View> = sequence {
         yield(view)
@@ -491,6 +658,30 @@ class LocalVaultFlowTest {
                 throw AssertionError("Expected synthetic screen '$text'; non-input labels: $labels")
             }
         })
+    }
+    private fun assertUriReviewDiscarded(scenario: ActivityScenario<MainActivity>, master: String) {
+        val focusDeadline = android.os.SystemClock.uptimeMillis() + 10000
+        var focused = false
+        while (!focused && android.os.SystemClock.uptimeMillis() < focusDeadline) {
+            scenario.onActivity { focused = it.hasWindowFocus() }
+            if (!focused) android.os.SystemClock.sleep(100)
+        }
+        if (!focused) {
+            val dump = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("dumpsys window windows")
+            val windows = android.os.ParcelFileDescriptor.AutoCloseInputStream(dump).use { it.readBytes().decodeToString() }
+            InstrumentationRegistry.getInstrumentation().targetContext.cacheDir.resolve("focus-dump.txt").writeText(windows)
+            fail("Recreated activity never regained window focus: " + windows.lines().filter { "mCurrentFocus" in it || "mFocusedApp" in it || "Window #" in it }.joinToString(" | "))
+        }
+        waitFor("Reanudar sesión")
+        onView(withText("Revisar TOTP")).check(doesNotExist())
+        scenario.onActivity { activity ->
+            val leaked = descendants(activity.window.decorView).filterIsInstance<TextView>().any { it.text.contains("GEZDGNBVGY3TQOJQ") || it.text.contains("otpauth") }
+            assertFalse("The URI secret must not reappear in restored state", leaked)
+        }
+        enter("Frase maestra", master)
+        click("Reanudar sesión")
+        waitFor("Importar TOTP desde URI")
+        onView(withText("Consultar código TOTP")).check(doesNotExist())
     }
     private fun assertSecret(label: String, expected: String) {
         field(label).check { view, missing ->

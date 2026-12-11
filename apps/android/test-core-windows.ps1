@@ -23,8 +23,8 @@ try {
     if($LASTEXITCODE -ne 0){throw 'Falló la prueba Kotlin con biblioteca nativa.'}
     $result=Join-Path $buildRoot 'core/test-results/test/TEST-studio.eyrax.core.NativeVaultTest.xml'
     $report=[xml](Get-Content -LiteralPath $result -Raw)
-    if($report.testsuite.tests -ne '7' -or $report.testsuite.failures -ne '0' -or $report.testsuite.errors -ne '0' -or $report.testsuite.skipped -ne '0'){
-        throw 'Se esperaban exactamente siete pruebas Kotlin aprobadas, sin omisiones.'
+    if($report.testsuite.tests -ne '8' -or $report.testsuite.failures -ne '0' -or $report.testsuite.errors -ne '0' -or $report.testsuite.skipped -ne '0'){
+        throw 'Se esperaban exactamente ocho pruebas Kotlin aprobadas, sin omisiones.'
     }
     $browser=[xml](Get-Content -LiteralPath (Join-Path $buildRoot 'core/test-results/test/TEST-studio.eyrax.core.EntryBrowserTest.xml') -Raw)
     if($browser.testsuite.tests -ne '2' -or $browser.testsuite.failures -ne '0' -or $browser.testsuite.errors -ne '0' -or $browser.testsuite.skipped -ne '0'){
@@ -38,7 +38,7 @@ try {
     if($master.testsuite.tests -ne '3' -or $master.testsuite.failures -ne '0' -or $master.testsuite.errors -ne '0' -or $master.testsuite.skipped -ne '0'){
         throw 'Se esperaban tres pruebas de límites UTF-8 de frase maestra, sin omisiones.'
     }
-    'PASS: siete pruebas Kotlin contra Rust, dos de búsqueda/navegación, dos de vencimiento TOTP y tres de frase maestra.'
+    'PASS: ocho pruebas Kotlin contra Rust, dos de búsqueda/navegación, dos de vencimiento TOTP y tres de frase maestra.'
 } finally {
     $env:JAVA_HOME=$previousJava
     $env:GRADLE_USER_HOME=$previousGradle

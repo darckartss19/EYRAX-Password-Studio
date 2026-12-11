@@ -681,6 +681,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_configure_totp(
     ): Int
+    external fun uniffi_eyrax_mobile_checksum_method_mobilevault_configure_totp_uri(
+    ): Int
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_create(
     ): Int
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_edit_login(
@@ -722,6 +724,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_resume(
     ): Int
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_reveal(
+    ): Int
+    external fun uniffi_eyrax_mobile_checksum_method_mobilevault_review_totp_uri(
     ): Int
     external fun uniffi_eyrax_mobile_checksum_method_mobilevault_save(
     ): Int
@@ -769,6 +773,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_configure_totp(`ptr`: Long,`id`: Long,`seed`: RustBuffer.ByValue,`algorithm`: RustBuffer.ByValue,`digits`: Int,`period`: Int,`confirmed`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_eyrax_mobile_fn_method_mobilevault_configure_totp_uri(`ptr`: Long,`id`: Long,`uri`: RustBuffer.ByValue,`confirmed`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_create(`ptr`: Long,`name`: RustBuffer.ByValue,`master`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_edit_login(`ptr`: Long,`id`: Long,`title`: RustBuffer.ByValue,`username`: RustBuffer.ByValue,`url`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -810,6 +816,8 @@ internal object UniffiLib {
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_resume(`ptr`: Long,`master`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_reveal(`ptr`: Long,`id`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_eyrax_mobile_fn_method_mobilevault_review_totp_uri(`ptr`: Long,`id`: Long,`uri`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_eyrax_mobile_fn_method_mobilevault_save(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
@@ -951,6 +959,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_configure_totp() and 0xFFFF) != 37791) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_configure_totp_uri() and 0xFFFF) != 43821) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_create() and 0xFFFF) != 32400) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1012,6 +1023,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_reveal() and 0xFFFF) != 45092) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_review_totp_uri() and 0xFFFF) != 16285) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_eyrax_mobile_checksum_method_mobilevault_save() and 0xFFFF) != 36844) {
@@ -1444,6 +1458,8 @@ public interface MobileVaultInterface {
     
     fun `configureTotp`(`id`: kotlin.ULong, `seed`: kotlin.ByteArray, `algorithm`: kotlin.String, `digits`: kotlin.UInt, `period`: kotlin.UInt, `confirmed`: kotlin.Boolean)
     
+    fun `configureTotpUri`(`id`: kotlin.ULong, `uri`: kotlin.ByteArray, `confirmed`: kotlin.Boolean)
+    
     fun `create`(`name`: kotlin.String, `master`: kotlin.ByteArray)
     
     /**
@@ -1497,6 +1513,8 @@ public interface MobileVaultInterface {
      * Only explicit reveal returns credential bytes; metadata never includes them.
      */
     fun `reveal`(`id`: kotlin.ULong): kotlin.ByteArray
+    
+    fun `reviewTotpUri`(`id`: kotlin.ULong, `uri`: kotlin.ByteArray): MobileTotpUriReview
     
     fun `save`(`name`: kotlin.String)
     
@@ -1680,6 +1698,22 @@ open class MobileVault: Disposable, AutoCloseable, MobileVaultInterface
         FfiConverterString.lower(`algorithm`),
         FfiConverterUInt.lower(`digits`),
         FfiConverterUInt.lower(`period`),
+        FfiConverterBoolean.lower(`confirmed`),_status)
+}
+    }
+    
+    
+
+    
+    @Throws(MobileException::class)override fun `configureTotpUri`(`id`: kotlin.ULong, `uri`: kotlin.ByteArray, `confirmed`: kotlin.Boolean)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(MobileException) { _status ->
+    UniffiLib.uniffi_eyrax_mobile_fn_method_mobilevault_configure_totp_uri(
+        it,
+        
+        FfiConverterULong.lower(`id`),
+        FfiConverterByteArray.lower(`uri`),
         FfiConverterBoolean.lower(`confirmed`),_status)
 }
     }
@@ -2010,6 +2044,22 @@ open class MobileVault: Disposable, AutoCloseable, MobileVaultInterface
         it,
         
         FfiConverterULong.lower(`id`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(MobileException::class)override fun `reviewTotpUri`(`id`: kotlin.ULong, `uri`: kotlin.ByteArray): MobileTotpUriReview {
+            return FfiConverterTypeMobileTotpUriReview.lift(
+    callWithHandle {
+    uniffiRustCallWithError(MobileException) { _status ->
+    UniffiLib.uniffi_eyrax_mobile_fn_method_mobilevault_review_totp_uri(
+        it,
+        
+        FfiConverterULong.lower(`id`),
+        FfiConverterByteArray.lower(`uri`),_status)
 }
     }
     )
@@ -2392,6 +2442,59 @@ public object FfiConverterTypeMobileTotpCode: FfiConverterRustBuffer<MobileTotpC
             FfiConverterByteArray.write(value.`value`, buf)
             FfiConverterULong.write(value.`generatedAt`, buf)
             FfiConverterULong.write(value.`secondsRemaining`, buf)
+    }
+}
+
+
+
+data class MobileTotpUriReview (
+    val `account`: kotlin.String
+    , 
+    val `issuer`: kotlin.String
+    , 
+    val `algorithm`: kotlin.String
+    , 
+    val `digits`: kotlin.UInt
+    , 
+    val `period`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMobileTotpUriReview: FfiConverterRustBuffer<MobileTotpUriReview> {
+    override fun read(buf: ByteBuffer): MobileTotpUriReview {
+        return MobileTotpUriReview(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: MobileTotpUriReview) = (
+            FfiConverterString.allocationSize(value.`account`) +
+            FfiConverterString.allocationSize(value.`issuer`) +
+            FfiConverterString.allocationSize(value.`algorithm`) +
+            FfiConverterUInt.allocationSize(value.`digits`) +
+            FfiConverterUInt.allocationSize(value.`period`)
+    )
+
+    override fun write(value: MobileTotpUriReview, buf: ByteBuffer) {
+            FfiConverterString.write(value.`account`, buf)
+            FfiConverterString.write(value.`issuer`, buf)
+            FfiConverterString.write(value.`algorithm`, buf)
+            FfiConverterUInt.write(value.`digits`, buf)
+            FfiConverterUInt.write(value.`period`, buf)
     }
 }
 

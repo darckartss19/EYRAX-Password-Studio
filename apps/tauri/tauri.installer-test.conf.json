@@ -1,0 +1,15 @@
+{
+  "productName": "EYRAX Password Studio Pruebas",
+  "identifier": "studio.eyrax.passwords.pruebas",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "useLocalToolsDir": true,
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": {"type": "skip"},
+      "nsis": {"installMode": "currentUser"}
+    }
+  }
+}

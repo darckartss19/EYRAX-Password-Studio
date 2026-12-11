@@ -1,6 +1,6 @@
 # Trabajo en EYRAX
 
-Codex coordina EYRAX. Desde la instrucción del usuario del 20 de noviembre de 2026, Gemini puede colaborar mediante tareas explícitas y entregables verificables. Codex conserva la integración y verifica sus resultados. No afirmar participación de Gemini hasta comprobar una comunicación y respuesta reales. Evitar cambios concurrentes en los mismos archivos; las primeras tareas de Gemini son revisiones sin editar código.
+Codex coordina e integra; Claude tiene las tareas de tasks/plan-conjunto.md desde el 11 de diciembre de 2026. Ambos usan esta misma carpeta con propiedad exclusiva de archivos, bloqueo de tarea y registros separados. Gemini no tiene tareas activas. No afirmar que Claude recibió instrucciones o trabajó sin confirmación real. Leer CLAUDE.md y el plan conjunto antes de editar. No cambiar rama ni índice concurrentemente; Codex publica cambios seleccionados. Conservar cuotas y no activar gasto adicional. La revisión global se realiza a petición del usuario; cada cambio requiere pruebas propias.
 
 - Usar UI/UX Pro Max para decisiones visuales y Emil Design Engineering para interacción, estados de controles y movimiento accesible.
 - Usar Ponytail para escoger el cambio más pequeño que cubra el requisito y preserve los flujos existentes.

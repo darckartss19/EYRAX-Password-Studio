@@ -1,5 +1,19 @@
 # EYRAX Password Studio · Beta en desarrollo
 
+C10: [ajuste Android 8 entregado por Claude y revisado por Codex](docs/revision-android-CL03c-codex.md): ocho pruebas por API 26/36 y tres rondas de sonda por emulador aprobadas. Verificados registros, hashes, firma debug y manifiesto; Codex no repitió la instrumentación. El APK experimental CL03-c incorpora el núcleo posterior a C06. Teléfono físico, muerte real de proceso y aceptación de beta siguen pendientes. [Decisión de frontend y persistencia local](docs/adr/0006-frontend-y-persistencia-beta.md).
+
+C07: [terminación abrupta del escritor antes/después de publicar](docs/verificacion-terminacion-escritor.md), siete pruebas dirigidas aprobadas; no cambia código de producción. Las correcciones Android 8 y separación de pruebas fueron enviadas directamente a Claude, que confirmó recepción en la misma carpeta.
+
+Fuente del núcleo: [relectura verificada C06](docs/verificacion-escritura-verificada.md), 145 pruebas Rust aprobadas y 7 omitidas por arneses externos. Los paquetes anteriores a CL03-b aún no incluyen C06. La [revisión inicial de Claude](docs/revision-claude-2026-12-11.md) conserva el fallo histórico de CL03; su actualización para recreación API 26 está en C10. No se aprueba la beta completa.
+
+Seguridad del servicio: [dependencia y runtime .NET 10.0.16 corregidos y probados localmente](docs/verificacion-seguridad-dotnet.md). La entrega de Claude sobre lectura concedida está integrada; el aviso inicial de su informe queda actualizado por esta verificación. No equivale a un despliegue de producción.
+
+Avance verificado del 11 de diciembre: [ciclo instalado A → B → desinstalación](docs/verificacion-ciclo-instalador.md), con bóveda ficticia conservada; [Android 0.1.12 de Claude](docs/verificacion-android-totp-uri-apk.md), importación URI TOTP probada en API 26/36 y paquete cotejado por Codex. Esto actualiza las referencias históricas de versiones siguientes; la beta y el canal de producción siguen pendientes.
+
+Trabajo conjunto: [reparto Codex/Claude](tasks/plan-conjunto.md), [instrucciones para Claude](CLAUDE.md) y [línea base de integración](docs/EYRAX_Linea_Base_2026-12-11.md). Cada autor mantiene archivos asignados en la misma carpeta; la revisión global se realiza a petición del usuario.
+
+Entrega de documentación del 11 de diciembre de 2026: [plan completo de trabajo](tasks/plan.md), [36 tareas de cierre](tasks/todo.md) y [estado revisado por requisito](docs/EYRAX_Estado_2026-12-11.md). El [mapa y los archivos de consulta](https://drive.google.com/drive/folders/191U46CtZpfPzX9AycBEnkcMiaWvBVJz4) tienen una versión nueva en Drive privado, con contenido y permisos verificados. Estos documentos distinguen resultados históricos y ensayos incompletos; no declaran cerrada la beta.
+
 Corrección del 3 de diciembre: [creación y reapertura verificadas](docs/verificacion-creacion-boveda.md), con validación de frase antes del selector y ruta del archivo guardado.
 
 Comprobaciones adicionales: [empaquetador GNU ejecutado de principio a fin](docs/verificacion-empaquetador-tauri.md) y [67 coordenadas Maven únicas cotejadas sin avisos conocidos devueltos](docs/verificacion-android-dependencias.md). No cambia el APK ni se sustituyen los ZIP anteriores.
@@ -46,13 +60,3 @@ Dentro de la demo, escribe `lista` para ver los IDs. `guardar` publica en el des
 - [Formato local](contracts/vault-local-v1.md) y [contrato propuesto de sincronización](contracts/sync-v1.openapi.json)
 
 El núcleo y su demo están en `crates/vault`; el puente de escritorio, en `crates/desktop-session`. Los clientes y servicios implementados tienen sus instrucciones y límites en cada carpeta. `apps/android` contiene los enlaces Kotlin iniciales y su script reproducible.
-
-
-## Estado del proyecto
-
-Este proyecto de código abierto está en fase de pruebas.
-
-## Licencia
-
-El código del proyecto se publica bajo la [licencia MIT](LICENSE).
-Los scripts y el JAR de Gradle Wrapper conservan la [licencia Apache 2.0](apps/android/gradle/wrapper/LICENSE-Gradle.txt).

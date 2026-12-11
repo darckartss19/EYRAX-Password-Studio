@@ -30,6 +30,34 @@ function fixture() {
   };
 }
 const uri = 'otpauth://totp/Example:alice?secret=SYNTHETIC';
+test('reading a QR fills only the hidden input and still requires review and approval', async () => {
+  const f = fixture(); f.respond(async () => ({ kind: 'totp_qr', value: { value: uri } }));
+  f.event('totp-uri-open'); f.event('totp-uri-qr'); await f.settle();
+  assert.deepEqual(f.requests[0], { action: 'read_totp_qr', id: 1 });
+  assert.equal(f.element('totp-uri').value, uri);
+  assert.equal(f.element('totp-uri-confirmed').disabled, true);
+  assert.equal(f.element('totp-uri-save').disabled, true);
+  f.event('totp-uri-form', 'submit'); await f.settle(); assert.equal(f.requests.length, 1);
+});
+test('QR cancellation preserves typed input but removes prior approval', async () => {
+  const f = fixture(); f.event('totp-uri-open'); f.element('totp-uri').value = uri;
+  f.event('totp-uri-review'); await f.settle(); f.element('totp-uri-confirmed').checked = true;
+  f.respond(async () => ({ kind: 'cancelled' })); f.event('totp-uri-qr'); await f.settle();
+  assert.equal(f.element('totp-uri').value, uri);
+  assert.equal(f.element('totp-uri-confirmed').checked, false);
+  assert.equal(f.element('totp-uri-save').disabled, true);
+});
+test('late QR replies cannot refill a closed or edited form and their URI is cleared', async () => {
+  for (const close of [true, false]) {
+    const f = fixture(); let resolve;
+    f.respond(() => new Promise(done => { resolve = done; }));
+    f.event('totp-uri-open'); f.event('totp-uri-qr'); await Promise.resolve();
+    if (close) f.element('totp-uri-dialog').close(); else { f.element('totp-uri').value = 'changed'; f.event('totp-uri', 'input'); }
+    const reply = { kind: 'totp_qr', value: { value: uri } }; resolve(reply); await f.settle();
+    assert.equal(f.element('totp-uri').value, close ? '' : 'changed');
+    assert.equal(reply.value.value, ''); assert.equal(f.element('totp-uri-save').disabled, true);
+  }
+});
 test('review is read-only, text is not inserted as HTML, approval binds the selected entry', async () => {
   const f = fixture(); f.event('totp-uri-open'); f.element('totp-uri').value = uri;
   f.event('totp-uri-review'); await f.settle();

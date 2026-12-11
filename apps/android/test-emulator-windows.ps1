@@ -22,6 +22,6 @@ foreach($file in @('app/outputs/apk/debug/app-debug.apk','app/outputs/apk/androi
 }
 $log=Join-Path $workRoot $LogName
 & $adb -P $session.serverPort -s $session.serial shell am instrument -w -r -e class studio.eyrax.android.LocalVaultFlowTest studio.eyrax.android.test/androidx.test.runner.AndroidJUnitRunner *> $log
-if($LASTEXITCODE -ne 0 -or !(Get-Content -LiteralPath $log -Raw).Contains('OK (4 tests)')){throw 'El recorrido gráfico no terminó con exactamente cuatro pruebas aprobadas.'}
+if($LASTEXITCODE -ne 0 -or !(Get-Content -LiteralPath $log -Raw).Contains('OK (8 tests)')){throw 'El recorrido gráfico no terminó con exactamente ocho pruebas aprobadas.'}
 'PASS: recorrido Android con bóveda Rust real en el emulador aislado.'
 

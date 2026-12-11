@@ -172,6 +172,37 @@ if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ConnectionStr
     await Request(HttpMethod.Get, expiringShare, HttpStatusCode.NotFound, guest);
     await Request(HttpMethod.Get, route, privateMode ? HttpStatusCode.Unauthorized : HttpStatusCode.NotFound, guest);
     Console.WriteLine("PASS: owner-only encrypted sharing, recipient download, expiration and revocation.");
+
+    // T18: each grant is bound to one item and one recipient; a recipient never gains write access.
+    var otherGuest = Token(7, 8);
+    var forGuest = $"/v1/shares/{Id(23)}";
+    var forOther = $"/v1/shares/{Id(24)}";
+    var guestEnvelope = new byte[] { 4, 5, 6 };
+    await Request(HttpMethod.Put, forGuest, HttpStatusCode.Created, first, grant with { Envelope = guestEnvelope });
+    await Request(HttpMethod.Put, forOther, HttpStatusCode.Created, first, grant with { Recipient = Id(7), Envelope = new byte[] { 7 } });
+    await Request(HttpMethod.Get, forOther, HttpStatusCode.NotFound, guest);
+    await Request(HttpMethod.Get, forGuest, HttpStatusCode.NotFound, otherGuest);
+    await Request(HttpMethod.Get, forOther, HttpStatusCode.OK, otherGuest);
+    var guestDenied = privateMode ? HttpStatusCode.Unauthorized : HttpStatusCode.Conflict;
+    await Request(HttpMethod.Put, forGuest, guestDenied, guest, grant with { Envelope = new byte[] { 9 } });
+    await Request(HttpMethod.Put, $"/v1/shares/{Id(25)}", guestDenied, guest, grant with { Recipient = Id(7) });
+    await Request(HttpMethod.Get, $"/v1/shares/{Id(25)}", HttpStatusCode.NotFound, otherGuest);
+    await Request(HttpMethod.Delete, forOther, privateMode ? HttpStatusCode.Unauthorized : HttpStatusCode.NotFound, guest);
+    await Request(HttpMethod.Get, forOther, HttpStatusCode.OK, otherGuest);
+    await Request(HttpMethod.Post, route, privateMode ? HttpStatusCode.Unauthorized : HttpStatusCode.NotFound, guest,
+        new { operationId = Id(26), baseRevision = 0, envelope = "AA==" });
+    using (var check = new HttpRequestMessage(HttpMethod.Get, forGuest))
+    {
+        check.Headers.Authorization = new AuthenticationHeaderValue("Bearer", guest);
+        using var kept = await client.SendAsync(check);
+        if (kept.StatusCode != HttpStatusCode.OK || !(await kept.Content.ReadAsByteArrayAsync()).SequenceEqual(guestEnvelope))
+            throw new InvalidOperationException("A recipient's write attempt must not alter the granted envelope.");
+    }
+    await Request(HttpMethod.Delete, forGuest, HttpStatusCode.NoContent, first);
+    await Request(HttpMethod.Get, forGuest, HttpStatusCode.NotFound, guest);
+    await Request(HttpMethod.Get, forOther, HttpStatusCode.OK, otherGuest);
+    await Request(HttpMethod.Delete, forOther, HttpStatusCode.NoContent, first);
+    Console.WriteLine("PASS: per-item, per-recipient read grants; cross-recipient access and recipient writes rejected.");
 }
 await Request(HttpMethod.Get, route, HttpStatusCode.Unauthorized);
 await Request(HttpMethod.Get, route, HttpStatusCode.Unauthorized, Token(2, 3, "wrong-audience"));
