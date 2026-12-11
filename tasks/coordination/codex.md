@@ -1,5 +1,9 @@
 # Registro de Codex
 
+## 2026-12-11 — C10, integración CL03-b/c
+Mapa v8 actualizado: 2648 nodos, 5814 aristas y 146 comunidades. Cinco archivos con SHA-256, tamaño y privacidad cotejados en https://drive.google.com/drive/folders/19NmdfIbKbQEoi_Eo9qA40JiTG5RmzqN9. Versiones anteriores conservadas; extracción local AST sin servicios pagados.
+Claude entregó CL03-c y liberó T13.lock. Se cotejó diff de producción (ajuste de foco SDK<28 y cancelación), protección de ventanas, casos separados, hashes de fuente/APK, firma Android Debug, alineación y manifiesto. Verificador independiente exige identidades/estados finales: 8/8 por API y seis sondas 5/5; control negativo CL03-b rechazado; 15 casos XML Kotlin sin fallos/omitidos. Son ejecuciones de Claude inspeccionadas por Codex, no instrumentación repetida por Codex. Android 8 físico/API27/muerte real de proceso pendientes. Detalle docs/revision-android-CL03c-codex.md. Conservadas cuotas y ramas de revisión.
+
 ## 2026-12-11 — C09, decisión de frontend/persistencia
 ADR 0006 concilia el diseño inicial con fuente inspeccionada: conservar HTML/CSS/JS de Tauri y el formato de instantáneas durante los incrementos de beta; no reescribir a React ni atribuir SQLite al producto actual. Define las condiciones de una migración futura reversible, sin confundir suspensión en memoria con guardado durable. Contraste con Session::create/open/save/protect/resume, capacidad local y CSP. Sin cambios funcionales, nuevas dependencias o baterías nuevas; T06 y aceptación integral siguen abiertas. Claude mantiene T13.lock CL03-c, que no se toca.
 

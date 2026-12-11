@@ -15,8 +15,8 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T09 | F3 | Cerrar propuestas/confirmación/guardado en escritorio y móvil. | Cancelación, obsolescencia, reanudación y aprobación nativa. |
 | T10 | F4 | Cerrar respaldo y recuperación gráfica sin sobrescritura. | Frase errónea, archivo alterado y destinos existentes. |
 | T11 | F4 | Validar USB real y restauración en otro equipo. | Retirada de unidad, dos copias y pérdida del equipo original. |
-| T12 | F5 | Entrega 0.1.12 verificada; pendiente incorporar C06 al próximo APK. | [Entrega anterior cotejada](../docs/verificacion-android-totp-uri-apk.md); recompilar ambas ABI, teléfono físico en T14. |
-| T13 | F5 | Completar URI/QR y ciclo de vida/documentos en Android. | Instrumentación API 26/36 con motor real. |
+| T12 | F5 | APK experimental CL03-c incorpora núcleo posterior a C06; nueva versión de distribución inequívoca pendiente. | [Hashes, firma debug y ABI cotejados](../docs/revision-android-CL03c-codex.md); teléfono físico en T14. |
+| T13 | F5 | URI y recreación/rotación/Home: 8/8 en API 26 y 36 en CL03-c; muerte real de proceso, QR/documentos restantes pendientes. | [Revisión y límites del ajuste de foco](../docs/revision-android-CL03c-codex.md). |
 | T14 | F5 | Homologar en teléfono ARM64 físico y actualización de APK. | Instalación, pausa, reinicio, restauración y firma estable. |
 | T15 | F6 | Integrar identidad real y autorización/entrega de claves por dispositivo. | OIDC/HTTPS real, alta y revocación verificadas. |
 | T16 | F6 | Cerrar sincronización y conflictos desde clientes reales. | Dos equipos, offline, reintento y resolución sin pérdida. |

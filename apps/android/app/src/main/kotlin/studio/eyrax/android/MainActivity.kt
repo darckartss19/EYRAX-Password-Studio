@@ -121,6 +121,17 @@ class MainActivity : ComponentActivity() {
         visible = true
         submit({ Unit })
         handler.postDelayed(privacyTick, 15000)
+        if (android.os.Build.VERSION.SDK_INT < 28) handler.postDelayed(focusRepair, 1000)
+    }
+
+    // Android 8 can keep focus on a removed window after a relaunch with a dialog open; a focusability
+    // change makes the window manager recompute focus. Separate frames so each change reaches it; the clear
+    // always runs, even after onPause. FLAG_SECURE is untouched.
+    private val focusRepair = Runnable {
+        if (visible && dialogs.isEmpty() && !hasWindowFocus()) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
+            handler.postDelayed({ window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) }, 100)
+        }
     }
 
     override fun onPause() {
@@ -129,6 +140,7 @@ class MainActivity : ComponentActivity() {
         generation.incrementAndGet()
         busy = false
         handler.removeCallbacks(privacyTick)
+        handler.removeCallbacks(focusRepair)
         clearSensitive()
         clearFields(content)
         buttons.clear()
