@@ -1,5 +1,8 @@
 # Registro de Codex
 
+## 2026-12-11 — C09, decisión de frontend/persistencia
+ADR 0006 concilia el diseño inicial con fuente inspeccionada: conservar HTML/CSS/JS de Tauri y el formato de instantáneas durante los incrementos de beta; no reescribir a React ni atribuir SQLite al producto actual. Define las condiciones de una migración futura reversible, sin confundir suspensión en memoria con guardado durable. Contraste con Session::create/open/save/protect/resume, capacidad local y CSP. Sin cambios funcionales, nuevas dependencias o baterías nuevas; T06 y aceptación integral siguen abiertas. Claude mantiene T13.lock CL03-c, que no se toca.
+
 ## 2026-12-11 — C08, conciliación y seguimiento CL03-b/c
 Hashes recalculados: APK entregado 0.1.12, pareja archivada CL03-b, núcleo C06 y pruebas C07. aapt2 confirma 13/0.1.12-local, API 26/36 y ambas ABI en el APK CL03-b. Misma versión no implica mismo contenido: entregado y ensayo tienen hashes distintos. Documentado en docs/verificacion-linea-base-C08.md y enlazado desde el estado. No se reejecutaron baterías para esta conciliación documental.
 

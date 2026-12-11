@@ -5,7 +5,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | ID | Fase | Tarea y condición de cierre | Comprobación |
 |---|---|---|---|
 | T01 | F0 | Conciliación C08 comprobada; matriz completa y procedencia reproducible de todos los paquetes pendientes. | [Versiones iguales con APK distintos y hashes cotejados](../docs/verificacion-linea-base-C08.md). |
-| T02 | F0 | Resolver y documentar frontend/persistencia y compatibilidad. | ADR y plan de migración revisables. |
+| T02 | F0 | Decisión para beta local documentada en C09; migración y persistencia definitiva siguen en T06. | [ADR 0006: frontend actual, instantáneas y compatibilidad](../docs/adr/0006-frontend-y-persistencia-beta.md). |
 | T03 | F1 | Revisar formato, claves, límites y compatibilidad exactos. | Pruebas negativas y vectores del núcleo. |
 | T04 | F1 | Relectura C06 y terminación del escritor C07 verificadas; otras etapas, cortes físicos y revisión independiente pendientes. | [C06](../docs/verificacion-escritura-verificada.md) y [dos terminaciones reales de proceso](../docs/verificacion-terminacion-escritor.md). |
 | T05 | F2 | Cerrar CRUD, organización y búsqueda con ventanas reales. | Recorrido WebView2 y persistencia/reapertura. |
