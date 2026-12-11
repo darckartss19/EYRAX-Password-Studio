@@ -1,5 +1,7 @@
 # EYRAX Password Studio · Beta en desarrollo
 
+C07: [terminación abrupta del escritor antes/después de publicar](docs/verificacion-terminacion-escritor.md), siete pruebas dirigidas aprobadas; no cambia código de producción. Las correcciones Android 8 y separación de pruebas fueron enviadas directamente a Claude, que confirmó recepción en la misma carpeta.
+
 Fuente del núcleo: [relectura verificada C06](docs/verificacion-escritura-verificada.md), 145 pruebas Rust aprobadas y 7 omitidas por arneses externos. Los paquetes anteriores aún no incluyen C06. [Revisión de entregas de Claude](docs/revision-claude-2026-12-11.md): CL03 sigue parcial en API 26 y tiene investigación activa; no se aprueba la beta completa.
 
 Seguridad del servicio: [dependencia y runtime .NET 10.0.16 corregidos y probados localmente](docs/verificacion-seguridad-dotnet.md). La entrega de Claude sobre lectura concedida está integrada; el aviso inicial de su informe queda actualizado por esta verificación. No equivale a un despliegue de producción.

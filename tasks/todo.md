@@ -7,7 +7,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T01 | F0 | Consolidar matriz RF, versiones y diferencias fuente/paquete. | Cotejar manifiestos, informes y recibos. |
 | T02 | F0 | Resolver y documentar frontend/persistencia y compatibilidad. | ADR y plan de migración revisables. |
 | T03 | F1 | Revisar formato, claves, límites y compatibilidad exactos. | Pruebas negativas y vectores del núcleo. |
-| T04 | F1 | Relectura/publicación C06 verificadas; cortes físicos, proceso y revisión independiente pendientes. | [Cinco controles y suite Rust](../docs/verificacion-escritura-verificada.md). |
+| T04 | F1 | Relectura C06 y terminación del escritor C07 verificadas; otras etapas, cortes físicos y revisión independiente pendientes. | [C06](../docs/verificacion-escritura-verificada.md) y [dos terminaciones reales de proceso](../docs/verificacion-terminacion-escritor.md). |
 | T05 | F2 | Cerrar CRUD, organización y búsqueda con ventanas reales. | Recorrido WebView2 y persistencia/reapertura. |
 | T06 | F2 | Completar persistencia definitiva y varias bóvedas sin mezclar datos. | Migración, reversibilidad y aislamiento de sesiones. |
 | T07 | F2 | Verificar bloqueo, suspensión, cierre y recuperación de cambios. | Reloj real, pausa del sistema y fallos de proceso. |
