@@ -9,3 +9,6 @@ Aceptación: una revisión pendiente no se confirma ni modifica el autenticador 
 Tras esta porción, define una prueba separada con orquestación externa para muerte real del proceso, sin terminar sesiones ajenas ni depender de un teléfono físico. No comprar herramientas ni usar APIs de pago. Registra resultados en claude.md y libera el bloqueo al entregar. Codex integra y actualiza Git/Graphify/Drive.
 
 Este archivo es una asignación local preparada por Codex; no demuestra recepción o ejecución de Claude.
+## Revisión solicitada por el usuario — 2026-12-11
+Ver docs/revision-claude-2026-12-11.md. CL03 sigue parcial en API 26; no se atribuye aún la causa. Separar las pruebas URI original, recreación y Home para que un fallo no bloquee la cobertura de los otros recorridos. Registrar hashes del mismo APK instrumentado y ejecutar API 26/36 después del ajuste. Mantener protecciones del producto y comprobaciones estrictas. Codex no modifica tus archivos T13.lock mientras investigas CL03-b.
+C06 del núcleo quedó probado: comparación acotada de relectura antes de publicar con Storage/InvalidData; 145 pruebas Rust aprobadas, 7 arneses omitidos y Clippy sin avisos. Al reconstruir el siguiente APK, recompilar ambas bibliotecas desde la fuente actual; 0.1.12 es anterior a C06. No hay cambio de ABI o formato de bóveda en C06.

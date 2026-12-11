@@ -7,7 +7,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T01 | F0 | Consolidar matriz RF, versiones y diferencias fuente/paquete. | Cotejar manifiestos, informes y recibos. |
 | T02 | F0 | Resolver y documentar frontend/persistencia y compatibilidad. | ADR y plan de migración revisables. |
 | T03 | F1 | Revisar formato, claves, límites y compatibilidad exactos. | Pruebas negativas y vectores del núcleo. |
-| T04 | F1 | Cerrar recuperación ante cortes y revisión de seguridad independiente. | Fallos inducidos e informe de hallazgos resueltos. |
+| T04 | F1 | Relectura/publicación C06 verificadas; cortes físicos, proceso y revisión independiente pendientes. | [Cinco controles y suite Rust](../docs/verificacion-escritura-verificada.md). |
 | T05 | F2 | Cerrar CRUD, organización y búsqueda con ventanas reales. | Recorrido WebView2 y persistencia/reapertura. |
 | T06 | F2 | Completar persistencia definitiva y varias bóvedas sin mezclar datos. | Migración, reversibilidad y aislamiento de sesiones. |
 | T07 | F2 | Verificar bloqueo, suspensión, cierre y recuperación de cambios. | Reloj real, pausa del sistema y fallos de proceso. |
@@ -15,7 +15,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T09 | F3 | Cerrar propuestas/confirmación/guardado en escritorio y móvil. | Cancelación, obsolescencia, reanudación y aprobación nativa. |
 | T10 | F4 | Cerrar respaldo y recuperación gráfica sin sobrescritura. | Frase errónea, archivo alterado y destinos existentes. |
 | T11 | F4 | Validar USB real y restauración en otro equipo. | Retirada de unidad, dos copias y pérdida del equipo original. |
-| T12 | F5 | Verificada entrega Android 0.1.12: puente, ABI, enlaces y APK regenerados juntos. | [Fuente, símbolos, hashes y pruebas cotejados](../docs/verificacion-android-totp-uri-apk.md); teléfono físico corresponde a T14. |
+| T12 | F5 | Entrega 0.1.12 verificada; pendiente incorporar C06 al próximo APK. | [Entrega anterior cotejada](../docs/verificacion-android-totp-uri-apk.md); recompilar ambas ABI, teléfono físico en T14. |
 | T13 | F5 | Completar URI/QR y ciclo de vida/documentos en Android. | Instrumentación API 26/36 con motor real. |
 | T14 | F5 | Homologar en teléfono ARM64 físico y actualización de APK. | Instalación, pausa, reinicio, restauración y firma estable. |
 | T15 | F6 | Integrar identidad real y autorización/entrega de claves por dispositivo. | OIDC/HTTPS real, alta y revocación verificadas. |

@@ -4,8 +4,8 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 2598 nodes · 5696 edges · 146 communities (82 shown, 64 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 224 edges (avg confidence: 0.78)
+- 2605 nodes · 5714 edges · 137 communities (78 shown, 59 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 230 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -57,14 +57,14 @@
 - Microsoft.Extensions.Options.ConfigurationExtensions
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Abstractions
-- desktop-test.ps1
+- System.Diagnostics.EventLog
 - eyrax-vault
 - Npgsql
 - Microsoft.AspNetCore.TestHost
 - Microsoft.Bcl.Cryptography
 - test-portable-recovery.ps1
 - tauri/build-windows.ps1
-- test-api.ps1
+- test-add-login-dialog.ps1
 - test-packaged-tls.ps1
 - test-portable-recovery.ps1
 - tauri/build-windows.ps1
@@ -98,19 +98,10 @@
 - bindgen.rs
 - manage-host.ps1
 - test_manage_host.ps1
-- test_prepare_host.ps1
 - desktop-test.ps1
 - generate-bindings.ps1
 - desktop/build-windows.ps1
 - test-add-login-dialog.ps1
-- test-packaged-tls.ps1
-- test-portable-recovery.ps1
-- tauri/build-windows.ps1
-- prepare-host.ps1
-- test-api.ps1
-- manage-host.ps1
-- test_manage_host.ps1
-- test_prepare_host.ps1
 
 ## God Nodes (most connected - your core abstractions)
 1. `UniffiLib` - 93 edges
@@ -129,11 +120,11 @@
   apps/tauri/src-tauri/src/tests.rs → crates/desktop-session/src/native_messaging.rs
 - `owner_browser_approval_ipc_returns_no_secret_and_delivers_once_over_tls()` --calls--> `write_frame()`  [INFERRED]
   apps/tauri/src-tauri/src/tests.rs → crates/desktop-session/src/native_messaging.rs
+- `write_verified_file()` --calls--> `verify()`  [INFERRED]
+  crates/vault/src/lib.rs → apps/tauri/src-tauri/src/signed_updates/tests.rs
 - `Reply` --references--> `DownloadReport`  [EXTRACTED]
   apps/tauri/src-tauri/src/main.rs → crates/desktop-session/src/sync.rs
 - `Reply` --references--> `Comparison`  [EXTRACTED]
-  apps/tauri/src-tauri/src/main.rs → crates/desktop-session/src/comparison.rs
-- `Reply` --references--> `ResolutionReview`  [EXTRACTED]
   apps/tauri/src-tauri/src/main.rs → crates/desktop-session/src/comparison.rs
 
 ## Import Cycles
@@ -141,7 +132,7 @@
 - 2-file cycle: `crates/desktop-session/src/lib.rs -> crates/desktop-session/src/sync.rs -> crates/desktop-session/src/lib.rs`
 - 2-file cycle: `crates/desktop-session/src/comparison.rs -> crates/desktop-session/src/lib.rs -> crates/desktop-session/src/comparison.rs`
 
-## Communities (146 total, 64 thin omitted)
+## Communities (137 total, 59 thin omitted)
 
 ### Community 1 - "Vault"
 Cohesion: 0.06
@@ -164,190 +155,198 @@ Cohesion: 0.07
 Nodes (37): SessionError, AlreadyOpen, BrowserPairing, BrowserPairingConfirmation, ConfirmationRequired, ExistingSyncKey, Import, InvalidTotpUri (+29 more)
 
 ### Community 6 - "EyraxWindow.cs"
-Cohesion: 0.05
-Nodes (43): MASTER, ORIGINAL, RECOVERY, main(), DEMO_MASTER, main(), decode_uri_component(), Export (+35 more)
+Cohesion: 0.06
+Nodes (42): main(), read_limited(), CHANNEL_URL, cancelable(), client_builder(), DownloadedRelease, GitLabChannel, test_channel() (+34 more)
 
 ### Community 7 - "eyrax-demo.rs"
-Cohesion: 0.09
-Nodes (4): Credential, AuditRow, Result, Session
+Cohesion: 0.08
+Nodes (6): Credential, AuditRow, BrowserRequestReview, ProtectedSession, Result, Session
 
 ### Community 8 - "eyrax-vault"
-Cohesion: 0.04
-Nodes (55): DesktopAction, AcknowledgePrivacy, Activity, Add, ApplyResolution, ApproveBrowserRequest, Audit, AuditExposure (+47 more)
+Cohesion: 0.07
+Nodes (24): connect(), download_message(), download_message_distinguishes_completion_from_pending_revisions(), main(), parse_id(), read_key(), read_line(), run() (+16 more)
 
 ### Community 9 - "eyrax-vault"
-Cohesion: 0.04
-Nodes (50): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options, System.Diagnostics.EventLog, Microsoft.Extensions.DependencyInjection.Abstractions@10.0.11, Microsoft.Extensions.Logging@10.0.11, Microsoft.Extensions.Logging.Configuration@10.0.11 (+42 more)
+Cohesion: 0.07
+Nodes (39): MASTER, ORIGINAL, RECOVERY, main(), decode_uri_component(), Export, from_file(), import_bytes() (+31 more)
 
 ### Community 10 - "Error"
 Cohesion: 0.04
-Nodes (47): net10.0, type, contentHash, resolved, type, contentHash, resolved, type (+39 more)
+Nodes (55): DesktopAction, AcknowledgePrivacy, Activity, Add, ApplyResolution, ApproveBrowserRequest, Audit, AuditExposure (+47 more)
 
 ### Community 11 - "Microsoft.Extensions.DependencyInjection.Abstractions@10.0.11"
+Cohesion: 0.11
+Nodes (5): flags_short_and_duplicate_passwords_without_modifying_vault(), Proposal, Result, Vault, Vault
+
+### Community 12 - "Microsoft.Extensions.Configuration@10.0.11"
+Cohesion: 0.04
+Nodes (50): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options, System.Diagnostics.EventLog, Microsoft.Extensions.DependencyInjection.Abstractions@10.0.11, Microsoft.Extensions.Logging@10.0.11, Microsoft.Extensions.Logging.Configuration@10.0.11 (+42 more)
+
+### Community 13 - "Microsoft.IdentityModel.JsonWebTokens"
+Cohesion: 0.07
+Nodes (19): DEMO_MASTER, DEMO_MASTER, main(), read_phrase(), write_new_file(), Pending, authenticated_envelope(), PURPOSE (+11 more)
+
+### Community 14 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.04
+Nodes (47): net10.0, type, contentHash, resolved, type, contentHash, resolved, type (+39 more)
+
+### Community 15 - "concurrency.test.mjs"
 Cohesion: 0.06
 Nodes (20): NoHandle, UniffiCallbackInterfaceClone, UniffiCallbackInterfaceFree, uniffiEnsureInitialized(), UniffiForeignFutureCompleteF32, UniffiForeignFutureCompleteF64, UniffiForeignFutureCompleteI16, UniffiForeignFutureCompleteI32 (+12 more)
 
-### Community 13 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.11
-Nodes (26): BrowserRequestReview, ProtectedSession, authenticated_client(), conflict_copy_requires_a_checkpoint_before_network_or_package_access(), device_access_requires_valid_input_and_explicit_revocation_confirmation(), device_management_uses_tls_and_accepts_only_expected_statuses(), DeviceAccess, DownloadReport (+18 more)
-
-### Community 14 - "Microsoft.IdentityModel.Tokens"
+### Community 16 - "api/packages.lock.json"
 Cohesion: 0.06
 Nodes (5): Eyrax.Sync, ApiAssembly, ShareRead, ShareRequest, Push
 
-### Community 15 - "concurrency.test.mjs"
-Cohesion: 0.10
+### Community 17 - "Microsoft.AspNetCore.Authentication.JwtBearer"
+Cohesion: 0.11
 Nodes (35): allowed(), BridgeReply, CancelReply, check_bridge(), exchange(), fetch_response_is_strict_correlated_and_never_reflects_unexpected_fields(), FetchReply, PendingOwner (+27 more)
 
-### Community 16 - "api/packages.lock.json"
-Cohesion: 0.08
-Nodes (20): random(), Item, AuditFinding, Entry, failed_verification_does_not_publish_snapshot(), flags_short_and_duplicate_passwords_without_modifying_vault(), GeneratorPolicy, LegacyPayload (+12 more)
+### Community 18 - "Microsoft.Extensions.Configuration.Abstractions@10.0.11"
+Cohesion: 0.11
+Nodes (24): authenticated_client(), conflict_copy_requires_a_checkpoint_before_network_or_package_access(), device_access_requires_valid_input_and_explicit_revocation_confirmation(), device_management_uses_tls_and_accepts_only_expected_statuses(), DeviceAccess, DownloadReport, downloads_authenticated_snapshot_over_tls_and_preserves_state_on_error(), ID (+16 more)
 
-### Community 17 - "Microsoft.AspNetCore.Authentication.JwtBearer"
+### Community 19 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.10
 Nodes (3): IntegrityCheckingUniffiLib, uniffiCheckApiChecksums(), uniffiCheckContractApiVersion()
 
-### Community 18 - "Microsoft.Extensions.Configuration.Abstractions@10.0.11"
-Cohesion: 0.08
-Nodes (13): DeliveryDispatcher, DiagnosticBridge, DiagnosticRequest, CancelFill, FetchFill, PrepareFill, Status, dispatcher_can_drop_its_bridge_on_worker_without_joining_itself() (+5 more)
-
-### Community 19 - "Microsoft.IdentityModel.Logging"
-Cohesion: 0.09
-Nodes (16): browser_pairing_requires_local_owner_and_lock_revokes_listener(), comparison_rejects_frontend_paths_and_missing_checkpoint_without_mutation(), conflict_copy_requires_checkpoint_and_rejects_frontend_destination(), device_revocation_requires_confirmation_and_cannot_accept_owner_override(), import_rejects_frontend_paths_and_dirty_session_before_selectors(), ipc_audit_returns_only_findings_and_preserves_revision(), ipc_edits_moves_and_restores_without_exposing_secrets_in_lists(), ipc_expired_session_cannot_be_revealed_and_resumes_only_with_master() (+8 more)
-
 ### Community 20 - "net10.0"
+Cohesion: 0.06
+Nodes (35): dispatch(), Reply, Accessed, Audit, BackedUp, BrowserApproved, BrowserOwnerReview, BrowserPairing (+27 more)
+
+### Community 21 - "Microsoft.AspNetCore.Mvc.Testing"
 Cohesion: 0.10
 Nodes (25): ApiOperation, ApiPage, ApiPush, DownloadedOperation, generate_key(), MAX_ENCODED_ENVELOPE, MAX_REVISION, NONCE_SIZE (+17 more)
 
-### Community 21 - "Microsoft.AspNetCore.Mvc.Testing"
+### Community 22 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.06
 Nodes (34): dependencies, Microsoft.IdentityModel.Abstractions@8.19.2, net10.0, Microsoft.IdentityModel.Abstractions, contentHash, requested, resolved, type (+26 more)
 
-### Community 22 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.12
-Nodes (17): Inbox, OwnerReview, PageContext, Pending, RequestView, EntrySummary, backwards_time_drops_request_and_summary_contains_no_credential_fields(), ID (+9 more)
-
 ### Community 23 - "Eyrax.Sync.csproj"
+Cohesion: 0.09
+Nodes (16): browser_pairing_requires_local_owner_and_lock_revokes_listener(), comparison_rejects_frontend_paths_and_missing_checkpoint_without_mutation(), conflict_copy_requires_checkpoint_and_rejects_frontend_destination(), device_revocation_requires_confirmation_and_cannot_accept_owner_override(), import_rejects_frontend_paths_and_dirty_session_before_selectors(), ipc_audit_returns_only_findings_and_preserves_revision(), ipc_edits_moves_and_restores_without_exposing_secrets_in_lists(), ipc_expired_session_cannot_be_revealed_and_resumes_only_with_master() (+8 more)
+
+### Community 24 - "dependencies"
 Cohesion: 0.07
 Nodes (33): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration@10.0.11, Microsoft.Extensions.Configuration.Abstractions@10.0.11, Microsoft.Extensions.Configuration.Binder@10.0.11, Microsoft.Extensions.Options.ConfigurationExtensions@10.0.11 (+25 more)
 
-### Community 24 - "dependencies"
+### Community 25 - "System.IdentityModel.Tokens.Jwt"
 Cohesion: 0.09
 Nodes (32): Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical (+24 more)
 
-### Community 25 - "System.IdentityModel.Tokens.Jwt"
+### Community 26 - "net10.0"
 Cohesion: 0.08
 Nodes (12): MASTER, NEW_MASTER, RECOVERY, history_is_bounded_and_a_retired_entry_cannot_be_selected(), invalid_history_and_replacements_cannot_mutate_or_replace_a_pending_proposal(), replacement_and_history_are_proposals_until_confirmed_and_survive_recovery(), setup(), invalid_totp_and_pending_changes_never_mutate_the_vault_or_expose_a_seed() (+4 more)
 
-### Community 26 - "net10.0"
-Cohesion: 0.07
-Nodes (31): Microsoft.IdentityModel.JsonWebTokens@8.19.2, Microsoft.IdentityModel.Tokens@8.19.2, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+23 more)
-
 ### Community 27 - "dependencies"
-Cohesion: 0.15
-Nodes (14): UniffiByValue, UniffiForeignFutureDroppedCallbackStruct, UniffiForeignFutureResultF32, UniffiForeignFutureResultF64, UniffiForeignFutureResultI16, UniffiForeignFutureResultI32, UniffiForeignFutureResultI64, UniffiForeignFutureResultI8 (+6 more)
+Cohesion: 0.10
+Nodes (8): DeliveryDispatcher, DiagnosticBridge, dispatcher_can_drop_its_bridge_on_worker_without_joining_itself(), invalid(), LocalServer, Package, serve_browser_request(), valid_id()
 
 ### Community 28 - "Npgsql"
 Cohesion: 0.07
-Nodes (27): Reply, Accessed, Audit, BackedUp, BrowserApproved, BrowserRequest, BrowserRequestCancelled, Cancelled (+19 more)
+Nodes (31): Microsoft.IdentityModel.JsonWebTokens@8.19.2, Microsoft.IdentityModel.Tokens@8.19.2, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+23 more)
 
 ### Community 29 - "Microsoft.Extensions.DependencyInjection"
 Cohesion: 0.15
-Nodes (14): CHANNEL_URL, client_builder(), DownloadedRelease, GitLabChannel, test_channel(), test_client_builder(), MAX_ARTIFACT, MAX_MANIFEST (+6 more)
+Nodes (14): UniffiByValue, UniffiForeignFutureDroppedCallbackStruct, UniffiForeignFutureResultF32, UniffiForeignFutureResultF64, UniffiForeignFutureResultI16, UniffiForeignFutureResultI32, UniffiForeignFutureResultI64, UniffiForeignFutureResultI8 (+6 more)
 
 ### Community 30 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.09
-Nodes (10): approval_handle_is_fresh_owner_only_and_fetch_revalidates_before_one_use_release(), approved_request_cannot_release_after_cancel_stop_lock_suspend_or_expiry(), context(), diagnostic_pairing_needs_owner_confirmation_and_is_revoked_with_vault(), enqueue_request(), failed_new_review_clears_old_and_pending_password_proposal_blocks_release(), owner_review_binds_authenticated_ticket_and_consumes_explicit_release(), owner_ticket_review_rejects_revision_expiry_cancellation_and_revocation() (+2 more)
+Cohesion: 0.08
+Nodes (27): Error, Authentication, BrowserAuthorization, Crypto, EntryLimit, Format, InvalidLocation, InvalidTotp (+19 more)
 
 ### Community 31 - "Npgsql"
-Cohesion: 0.16
-Nodes (9): DownloadError, Origin, Status, Transport, Vault, failed_later_page_leaves_vault_and_destination_unchanged(), https_retry_and_redirect(), sync_against_api() (+1 more)
+Cohesion: 0.07
+Nodes (4): PUBLIC_TEST_MASTER, MASTER, REFERENCES, MASTER
 
 ### Community 32 - "Microsoft.AspNetCore.TestHost"
 Cohesion: 0.14
 Nodes (19): audit(), call(), clearBrowserOwnerReview(), clearBrowserRequest(), clearSecret(), clearTotpCode(), comparisonSide(), fetchTotp() (+11 more)
 
 ### Community 33 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.12
+Nodes (3): ID, package_is_bounded_versioned_and_extension_specific(), Fragmented
+
+### Community 34 - "Microsoft.Extensions.Configuration.FileExtensions"
 Cohesion: 0.16
 Nodes (8): FfiConverterRustBuffer, FfiConverterSequenceString, FfiConverterSequenceTypeMobileTrashEntry, FfiConverterSequenceULong, FfiConverterTypeMobileTotpCode, FfiConverterTypeMobileTrashEntry, MobileTotpCode, MobileTrashEntry
 
-### Community 34 - "Microsoft.Extensions.Configuration.FileExtensions"
+### Community 35 - "Microsoft.Extensions.Configuration.Json"
 Cohesion: 0.09
 Nodes (14): assert, fs, path, scope, { test }, vm, assert, block (+6 more)
 
-### Community 35 - "Microsoft.Extensions.Configuration.Json"
+### Community 36 - "Microsoft.Extensions.Configuration.UserSecrets"
 Cohesion: 0.12
 Nodes (3): FfiConverter, FfiConverterBoolean, FfiConverterString
 
-### Community 36 - "Microsoft.Extensions.Configuration.UserSecrets"
+### Community 37 - "Microsoft.Extensions.DependencyModel"
 Cohesion: 0.17
 Nodes (19): cancelFillRequest(), checkedPage(), diagnosticStatus(), discardWireCredential(), exactKeys(), fetchFillRequest(), metadataRequest(), pairedDiagnosticStatus() (+11 more)
 
-### Community 37 - "Microsoft.Extensions.DependencyModel"
+### Community 38 - "Microsoft.Extensions.FileSystemGlobbing"
 Cohesion: 0.08
 Nodes (24): Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, Microsoft.Extensions.FileSystemGlobbing@10.0.11, Microsoft.Extensions.Primitives@10.0.11, contentHash, dependencies, resolved, type (+16 more)
 
-### Community 38 - "Microsoft.Extensions.FileSystemGlobbing"
-Cohesion: 0.09
-Nodes (19): Error, Authentication, BrowserAuthorization, Crypto, EntryLimit, Format, InvalidLocation, InvalidTotp (+11 more)
-
 ### Community 39 - "Microsoft.Extensions.Hosting.Abstractions"
-Cohesion: 0.16
-Nodes (5): EntryBrowser, EntryBrowserTest, FfiConverterSequenceTypeMobileEntry, FfiConverterTypeMobileEntry, MobileEntry
+Cohesion: 0.13
+Nodes (16): DiagnosticRequest, CancelFill, FetchFill, PrepareFill, Status, Inbox, OwnerReview, PageContext (+8 more)
 
 ### Community 40 - "Microsoft.Extensions.Hosting"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (14): checkpoint(), compare_vaults(), compares_both_branches_trash_and_secrets_without_exposing_or_applying_them(), Comparison, ComparisonRow, ComparisonSide, MASTER, metadata() (+6 more)
 
 ### Community 41 - "Microsoft.Extensions.Logging.Configuration"
 Cohesion: 0.10
-Nodes (21): Microsoft.AspNetCore.Authentication.JwtBearer, Npgsql, Microsoft.Bcl.Cryptography@10.0.2, Microsoft.IdentityModel.Logging@8.19.2, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies (+13 more)
+Nodes (11): create_and_reopen(), IDLE_TIMEOUT, read_totp_qr(), SecretOutput, TotpOutput, validate_access_master(), access_validation_matches_existing_utf8_vault_limits(), creation_publishes_and_reopens_a_new_encrypted_file_without_overwriting() (+3 more)
 
 ### Community 42 - "Microsoft.Extensions.Logging.Console"
-Cohesion: 0.14
-Nodes (11): derive(), Header, HEADER, MAGIC, MAX_FILE, MAX_PLAINTEXT, open(), PAYLOAD_START (+3 more)
+Cohesion: 0.15
+Nodes (11): Item, AuditFinding, Entry, GeneratorPolicy, LegacyPayload, oversized_password_change_preserves_revision_password_and_history(), PasswordVersion, Payload (+3 more)
+
+### Community 43 - "Microsoft.Extensions.Logging"
+Cohesion: 0.16
+Nodes (5): EntryBrowser, EntryBrowserTest, FfiConverterSequenceTypeMobileEntry, FfiConverterTypeMobileEntry, MobileEntry
 
 ### Community 44 - "Microsoft.Extensions.Logging.EventLog"
+Cohesion: 0.20
+Nodes (12): Context, Credential, FormTarget, origin(), Review, Vault, context(), different_context_revision_or_reopened_session_rejects_review() (+4 more)
+
+### Community 45 - "Microsoft.Extensions.Options.ConfigurationExtensions"
+Cohesion: 0.10
+Nodes (21): Microsoft.AspNetCore.Authentication.JwtBearer, Npgsql, Microsoft.Bcl.Cryptography@10.0.2, Microsoft.IdentityModel.Logging@8.19.2, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies (+13 more)
+
+### Community 46 - "Microsoft.Extensions.Primitives"
 Cohesion: 0.22
 Nodes (7): main(), wait_for_owner(), main(), managed_registration(), read_registration(), require_absent(), temporary_registration()
 
-### Community 45 - "Microsoft.Extensions.Options.ConfigurationExtensions"
-Cohesion: 0.14
-Nodes (5): PUBLIC_TEST_MASTER, DEMO_MASTER, DEMO_MASTER, main(), read_phrase()
-
 ### Community 47 - "Microsoft.IdentityModel.Abstractions"
+Cohesion: 0.15
+Nodes (11): derive(), Header, HEADER, MAGIC, MAX_FILE, MAX_PLAINTEXT, open(), PAYLOAD_START (+3 more)
+
+### Community 48 - "System.Diagnostics.EventLog"
 Cohesion: 0.23
 Nodes (5): InvalidInventory, main(), prepare(), version_valid(), InventoryTests
 
-### Community 49 - "desktop-test.ps1"
+### Community 50 - "eyrax-vault"
 Cohesion: 0.23
 Nodes (11): InvalidQr, read_totp_png(), pixels(), reads_a_real_synthetic_png_and_preserves_source(), reads_rgb_alpha_palette_and_sixteen_bit_pngs(), rejects_animated_png_instead_of_choosing_a_frame(), rejects_arbitrary_codes_invalid_totp_and_blank_images_without_reflecting_content(), rejects_missing_malformed_large_and_truncated_inputs() (+3 more)
 
-### Community 50 - "eyrax-vault"
+### Community 51 - "Npgsql"
 Cohesion: 0.13
 Nodes (17): clearForm(), formDestination, formStatus, host, hostStatus, inspect, openWindow, origin (+9 more)
 
-### Community 51 - "Npgsql"
+### Community 52 - "Microsoft.AspNetCore.TestHost"
 Cohesion: 0.12
 Nodes (17): Microsoft.IdentityModel.Protocols@8.19.2, System.IdentityModel.Tokens.Jwt@8.19.2, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+9 more)
 
-### Community 52 - "Microsoft.AspNetCore.TestHost"
-Cohesion: 0.23
-Nodes (13): builder(), manifest(), metadata_cannot_replace_the_trusted_key(), official_signature_accepts_fixture_and_rejects_modified_bytes(), PUBLIC_KEY, rejects_old_releases_malformed_input_and_empty_payload(), rejects_valid_legacy_signature_without_a_signed_version(), restricts_project_transport_path_and_version() (+5 more)
-
 ### Community 53 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.26
-Nodes (6): prepared_push_authenticates_snapshot_and_checks_receipt(), PreparedPush, retries_identical_accepted_push_after_local_write_failure_and_reopen(), saves_acknowledged_checkpoint_and_rejects_newer_local_edits(), StoredRequest, uuid()
+Cohesion: 0.15
+Nodes (10): random(), MAX_ENTRIES, checkpoint(), Plan, records(), Side, Both, Copy (+2 more)
 
 ### Community 54 - "test-portable-recovery.ps1"
 Cohesion: 0.15
 Nodes (6): Key, Safety, create(), create(), read(), remove()
 
-### Community 56 - "test-api.ps1"
-Cohesion: 0.13
-Nodes (5): IDLE_TIMEOUT, read_totp_qr(), SecretOutput, TotpOutput, qr_native_reader_returns_hidden_input_without_mutating_the_vault()
-
-### Community 58 - "test-packaged-tls.ps1"
+### Community 57 - "test-add-login-dialog.ps1"
 Cohesion: 0.23
 Nodes (3): deadline_rejects_reads_and_writes_without_waiting_for_peer(), DeadlineSocket, Revocable<T>
 
@@ -356,140 +355,116 @@ Cohesion: 0.23
 Nodes (6): collectAndFill(), sameTarget(), fillLogin(), inspectLogin(), result(), target
 
 ### Community 60 - "tauri/build-windows.ps1"
-Cohesion: 0.14
-Nodes (14): create_and_reopen(), dispatch(), BrowserOwnerReview, BrowserPairing, ConflictCopy, PackageCreated, Secret, Totp (+6 more)
+Cohesion: 0.15
+Nodes (4): DEMO_MASTER, main(), handles_six_digits_and_time_boundary(), matches_rfc6238_appendix_b()
 
 ### Community 61 - "test-api.ps1"
-Cohesion: 0.26
-Nodes (11): cancellation_prevents_any_request(), cancels_a_stalled_response_body(), disconnected_client(), downloads_fixed_channel_then_verifies_signed_bytes_over_https(), rejects_announced_and_streaming_oversize_and_compression(), rejects_invalid_access_before_network(), rejects_redirect_without_contacting_the_location(), rejects_tampered_artifact_after_download_and_foreign_url_before_download() (+3 more)
-
-### Community 62 - "test-api.ps1"
 Cohesion: 0.13
 Nodes (14): app, security, windows, withGlobalTauri, build, frontendDist, bundle, active (+6 more)
 
-### Community 63 - "prepare-host.ps1"
+### Community 62 - "test-api.ps1"
 Cohesion: 0.24
 Nodes (5): native_exchange(), decode(), frame(), run(), validate_host()
 
-### Community 65 - "System.IdentityModel.Tokens.Jwt"
+### Community 64 - "test-api.ps1"
 Cohesion: 0.34
 Nodes (8): capture(), checkedResult(), httpsOrigin(), inspectDocument(), revalidate(), identifier(), openReviewWindow(), sourceWindow()
 
-### Community 66 - "eyrax-desktop-session"
+### Community 65 - "System.IdentityModel.Tokens.Jwt"
 Cohesion: 0.14
 Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.DependencyInjection@10.0.11, Microsoft.Extensions.Logging.Abstractions@10.0.11, contentHash, dependencies, resolved, type (+6 more)
 
-### Community 67 - "build.rs"
+### Community 66 - "eyrax-desktop-session"
 Cohesion: 0.14
 Nodes (14): Microsoft.IdentityModel.Protocols.OpenIdConnect@8.19.2, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer (+6 more)
 
-### Community 68 - "build.rs"
+### Community 67 - "build.rs"
 Cohesion: 0.23
 Nodes (5): MasterPhraseError, masterPhraseError(), TOO_LONG, TOO_SHORT, MasterPhraseTest
 
-### Community 69 - "desktop-test.ps1"
+### Community 68 - "build.rs"
 Cohesion: 0.27
 Nodes (3): ByValue, FfiConverterByRefBytes, ForeignBytes
 
-### Community 70 - "desktop/build-windows.ps1"
+### Community 69 - "desktop-test.ps1"
 Cohesion: 0.24
 Nodes (7): Cleanable, create(), JavaLangRefCleanable, JavaLangRefCleaner, UniffiCleaner, UniffiJnaCleanable, UniffiJnaCleaner
 
+### Community 70 - "desktop/build-windows.ps1"
+Cohesion: 0.27
+Nodes (9): approval_handle_is_fresh_owner_only_and_fetch_revalidates_before_one_use_release(), approved_request_cannot_release_after_cancel_stop_lock_suspend_or_expiry(), context(), diagnostic_pairing_needs_owner_confirmation_and_is_revoked_with_vault(), enqueue_request(), failed_new_review_clears_old_and_pending_password_proposal_blocks_release(), owner_review_binds_authenticated_ticket_and_consumes_explicit_release(), owner_ticket_review_rejects_revision_expiry_cancellation_and_revocation() (+1 more)
+
 ### Community 71 - "prepare-host.ps1"
-Cohesion: 0.31
-Nodes (8): connect(), download_message(), download_message_distinguishes_completion_from_pending_revisions(), main(), parse_id(), read_key(), read_line(), run()
-
-### Community 72 - "test-api.ps1"
-Cohesion: 0.26
-Nodes (8): authenticated_envelope(), open(), PURPOSE, read(), selected_credential_is_isolated_from_the_vault(), SharedEntry, sharing_excludes_password_history(), Vault
-
-### Community 73 - "eyrax-desktop-session"
-Cohesion: 0.23
-Nodes (7): Pending, export(), import(), MAX_PACKAGE, PAYLOAD_LEN, PURPOSE, transfer_checks_code_destination_integrity_and_no_overwrite()
-
-### Community 74 - "build.rs"
 Cohesion: 0.17
 Nodes (12): Microsoft.AspNetCore.TestHost, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.AspNetCore.TestHost@10.0.11, Microsoft.Extensions.DependencyModel@10.0.11, Microsoft.Extensions.Hosting@10.0.11, contentHash, dependencies (+4 more)
 
-### Community 75 - "test_prepare_host.ps1"
+### Community 72 - "test-api.ps1"
 Cohesion: 0.17
 Nodes (12): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions@10.0.11, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 77 - "desktop/build-windows.ps1"
+### Community 74 - "build.rs"
 Cohesion: 0.31
 Nodes (7): advanced_copy(), archived_password_choice_does_not_require_claiming_it_is_current_at_site(), MASTER, resolution_preserves_both_colliding_entries_history_totp_and_remote_base(), resolution_rejects_edited_or_older_copy_and_capacity_overflow(), resolution_requires_complete_confirmed_choices_and_rejects_stale_owner(), synced()
 
-### Community 78 - "test-add-login-dialog.ps1"
+### Community 75 - "test_prepare_host.ps1"
 Cohesion: 0.18
 Nodes (10): action, default_popup, default_title, content_security_policy, extension_pages, description, manifest_version, name (+2 more)
 
-### Community 79 - "test-packaged-tls.ps1"
+### Community 76 - "desktop-test.ps1"
 Cohesion: 0.33
 Nodes (3): FfiConverterOptionalTypeMobilePendingProposal, FfiConverterTypeMobilePendingProposal, MobilePendingProposal
 
-### Community 80 - "dependencies"
+### Community 77 - "desktop/build-windows.ps1"
 Cohesion: 0.33
 Nodes (3): FfiConverterSequenceTypeMobileAuditFinding, FfiConverterTypeMobileAuditFinding, MobileAuditFinding
 
-### Community 81 - "Period"
-Cohesion: 0.22
-Nodes (3): main(), read_limited(), MASTER
-
-### Community 83 - "mobile.rs"
+### Community 79 - "test-packaged-tls.ps1"
 Cohesion: 0.36
 Nodes (3): InternalException, UniffiHandleMap, UniffiNullRustCallStatusErrorHandler
 
-### Community 84 - "eyrax-desktop-session"
+### Community 80 - "dependencies"
 Cohesion: 0.25
 Nodes (7): Microsoft.AspNetCore.Authentication.JwtBearer (10.0.11), Microsoft.AspNetCore.Mvc.Testing (10.0.11), Microsoft.Bcl.Cryptography (10.0.16), Npgsql (10.0.2), Microsoft.NET.Sdk, Microsoft.NET.Sdk.Web, net10.0
 
-### Community 85 - "OperationContext"
+### Community 81 - "Period"
 Cohesion: 0.46
 Nodes (5): FfiConverterTypeMobileError, InvalidPath, MobileException, Operation, Unavailable
 
-### Community 89 - "manage-host.ps1"
+### Community 85 - "OperationContext"
 Cohesion: 0.29
 Nodes (6): description, identifier, local, permissions, $schema, windows
 
-### Community 92 - "desktop-test.ps1"
-Cohesion: 0.52
-Nodes (6): context(), different_context_revision_or_reopened_session_rejects_review(), explicit_port_and_ipv6_are_distinct_exact_origins(), releases_only_selected_active_credential_with_explicit_current_approval(), requires_exact_https_origin_and_valid_connection_context(), review_rejects_external_or_invalid_form_target_before_release()
-
-### Community 95 - "test-add-login-dialog.ps1"
+### Community 88 - "bindgen.rs"
 Cohesion: 0.33
 Nodes (6): Request, BridgeStatus, CancelFill, FetchFill, PrepareFill, Status
 
-### Community 99 - "prepare-host.ps1"
-Cohesion: 0.40
-Nodes (5): Side, Both, Copy, Local, Omit
-
-### Community 102 - "manage-host.ps1"
+### Community 93 - "generate-bindings.ps1"
 Cohesion: 0.50
 Nodes (4): eyrax-desktop-session, eyrax-mobile, eyrax-studio-tauri, eyrax-vault
 
-### Community 103 - "test_manage_host.ps1"
+### Community 94 - "desktop/build-windows.ps1"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Configuration.Json
 
 ## Knowledge Gaps
-- **157 isolated node(s):** `eyrax-mobile`, `eyrax-studio-tauri`, `eyrax-vault`, `PendingOwner`, `CancelFill` (+152 more)
+- **156 isolated node(s):** `AcknowledgePrivacy`, `Activity`, `Add`, `ApplyResolution`, `ApproveBrowserRequest` (+151 more)
   These have ≤1 connection - possible missing edges. (Counts symbols only; 832 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **59 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MainActivity` connect `Vault` to `bindgen.rs`, `lib.rs`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **What connects `eyrax-mobile`, `eyrax-studio-tauri`, `eyrax-vault` to the rest of the system?**
-  _157 weakly-connected nodes found - possible missing edges._
+- **Why does `MainActivity` connect `Vault` to `lib.rs`, `eyrax-desktop-session`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **What connects `AcknowledgePrivacy`, `Activity`, `Add` to the rest of the system?**
+  _156 weakly-connected nodes found - possible missing edges._
 - **Should `EyraxWindow` be split into smaller, more focused modules?**
   _Cohesion score 0.06428571428571428 - nodes in this community are weakly interconnected._
-- **Why does `Vault` connect `Microsoft.Extensions.Configuration@10.0.11` to `EyraxWindow.cs`, `prepare-host.ps1`, `Microsoft.Extensions.Hosting`, `eyrax-demo.rs`, `Microsoft.Extensions.Logging.Console`, `test-api.ps1`, `Microsoft.Extensions.FileSystemGlobbing`, `Microsoft.Extensions.Options.ConfigurationExtensions`, `Microsoft.IdentityModel.JsonWebTokens`, `Microsoft.Extensions.Primitives`, `api/packages.lock.json`, `Period`, `desktop/build-windows.ps1`, `Microsoft.Bcl.Cryptography`, `Microsoft.IdentityModel.JsonWebTokens`, `desktop-test.ps1`, `Npgsql`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+- **Why does `Session` connect `eyrax-demo.rs` to `local_vault.rs`, `Microsoft.Extensions.Hosting`, `Microsoft.Extensions.Logging.Configuration`, `eyrax-vault`, `Microsoft.Extensions.DependencyInjection.Abstractions@10.0.11`, `build.rs`, `Microsoft.Extensions.Configuration.Abstractions@10.0.11`, `test-packaged-tls.ps1`, `dependencies`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Should `Vault` be split into smaller, more focused modules?**
   _Cohesion score 0.057871692366266894 - nodes in this community are weakly interconnected._
-- **Why does `Session` connect `eyrax-demo.rs` to `local_vault.rs`, `EyraxWindow.cs`, `Microsoft.Extensions.Hosting`, `Microsoft.Extensions.Configuration@10.0.11`, `Microsoft.IdentityModel.JsonWebTokens`, `desktop/build-windows.ps1`, `Microsoft.Extensions.Configuration.Abstractions@10.0.11`, `test-api.ps1`, `test_prepare_host.ps1`, `tauri/build-windows.ps1`, `Microsoft.Extensions.Logging.Abstractions`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `Vault` connect `Microsoft.Extensions.DependencyInjection.Abstractions@10.0.11` to `eyrax-demo.rs`, `Microsoft.Extensions.Hosting`, `eyrax-vault`, `eyrax-vault`, `Microsoft.Extensions.Logging.Console`, `Microsoft.Extensions.Logging.EventLog`, `Microsoft.IdentityModel.JsonWebTokens`, `build.rs`, `Microsoft.IdentityModel.Abstractions`, `Microsoft.Bcl.Cryptography`, `Npgsql`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Should `envelope.rs` be split into smaller, more focused modules?**
   _Cohesion score 0.06749027682452528 - nodes in this community are weakly interconnected._
