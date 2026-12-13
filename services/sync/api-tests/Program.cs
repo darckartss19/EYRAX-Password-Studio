@@ -225,6 +225,77 @@ Require(page.GetProperty("nextCursor").ValueKind == JsonValueKind.Null);
 await Request(HttpMethod.Get, route + "?cursor=" + Id(99).Replace("-", "") + ".1", HttpStatusCode.BadRequest, first);
 Console.WriteLine("PASS: authenticated API, limited PostgreSQL role, retry, conflict and pagination.");
 
+if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ConnectionStrings__Shares")))
+{
+    // A guest who exhausts the limit must not stop the owner from syncing or revoking.
+    async Task<HttpResponseMessage> GuestRead()
+    {
+        using var read = new HttpRequestMessage(HttpMethod.Get, $"/v1/shares/{Id(20)}");
+        read.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Token(6, 5));
+        return await client.SendAsync(read);
+    }
+    var limited = false;
+    for (var i = 0; i < 250 && !limited; i++)
+    {
+        using var attempt = await GuestRead();
+        limited = attempt.StatusCode == HttpStatusCode.TooManyRequests;
+        Require(limited || attempt.StatusCode == HttpStatusCode.NotFound);
+    }
+    Require(limited);
+    await Request(HttpMethod.Get, route, HttpStatusCode.OK, first);
+    await Request(HttpMethod.Delete, $"/v1/shares/{Id(20)}", HttpStatusCode.NotFound, first);
+    Console.WriteLine("PASS: request limit is isolated per authenticated subject.");
+}
+
+// Losing the database connection mid-write must leave nothing applied, and the identical retry must succeed once.
+await using (var admin = new Npgsql.NpgsqlConnection(
+    $"Host={Environment.GetEnvironmentVariable("PGHOST")};Port={Environment.GetEnvironmentVariable("PGPORT")};Database=postgres;Username=postgres;Password={Environment.GetEnvironmentVariable("PGPASSWORD")}"))
+{
+    await admin.OpenAsync();
+    async Task<long> Admin(string sql)
+    {
+        await using var command = new Npgsql.NpgsqlCommand(sql, admin);
+        return Convert.ToInt64(await command.ExecuteScalarAsync());
+    }
+    var interrupted = new { operationId = Id(30), baseRevision = 2, envelope = "MA==" };
+    const string waiting = "FROM pg_stat_activity WHERE usename = 'eyrax_test' AND wait_event_type = 'Lock'";
+    await using (var hold = await admin.BeginTransactionAsync())
+    {
+        await Admin($"SELECT revision FROM eyrax_sync.vaults WHERE id = '{Id(1)}' FOR UPDATE");
+        var write = Request(HttpMethod.Post, route, HttpStatusCode.InternalServerError, first, interrupted);
+        // pg_stat_activity is cached per transaction.
+        for (var i = 0; i < 100 && await Admin($"SELECT count(*) {waiting}") != 1; i++)
+        {
+            await Task.Delay(100);
+            await Admin("SELECT 1 FROM pg_stat_clear_snapshot()");
+        }
+        Require(await Admin($"SELECT count(*) FILTER (WHERE pg_terminate_backend(pid)) {waiting}") == 1);
+        await write;
+        await hold.RollbackAsync();
+    }
+    Require(await Admin($"SELECT revision FROM eyrax_sync.vaults WHERE id = '{Id(1)}'") == 2);
+    Require(await Admin("SELECT count(*) FROM eyrax_sync.operations") == 2);
+    Require((await Request(HttpMethod.Post, route, HttpStatusCode.Created, first, interrupted)).GetProperty("revision").GetInt64() == 3);
+    Require((await Request(HttpMethod.Post, route, HttpStatusCode.OK, first, interrupted)).GetProperty("revision").GetInt64() == 3);
+    Console.WriteLine("PASS: database connection lost mid-write applies nothing; identical retry applies once.");
+}
+
+// Port 1 has no server: an unreachable database must fail without exposing connection details.
+Environment.SetEnvironmentVariable("ConnectionStrings__Sync",
+    "Host=127.0.0.1;Port=1;Database=postgres;Username=eyrax_unreachable;Password=synthetic;Timeout=5");
+using (var offline = factory.WithWebHostBuilder(_ => { }))
+using (var offlineClient = offline.CreateClient())
+using (var read = new HttpRequestMessage(HttpMethod.Get, route))
+{
+    read.Headers.Authorization = new AuthenticationHeaderValue("Bearer", first);
+    using var response = await offlineClient.SendAsync(read);
+    var body = await response.Content.ReadAsStringAsync();
+    Require(response.StatusCode == HttpStatusCode.InternalServerError);
+    Require(!body.Contains("eyrax_unreachable", StringComparison.Ordinal) && !body.Contains("127.0.0.1", StringComparison.Ordinal)
+        && !body.Contains("Npgsql", StringComparison.Ordinal));
+    Console.WriteLine("PASS: unreachable database returns an opaque 500.");
+}
+
 static string Id(int n) => $"00000000-0000-4000-8000-{n:D12}";
 static void Require(bool condition)
 {

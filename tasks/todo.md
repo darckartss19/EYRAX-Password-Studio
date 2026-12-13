@@ -19,8 +19,8 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T13 | F5 | URI y recreación/rotación/Home: 8/8 en API 26 y 36 en CL03-c; muerte real de proceso, QR/documentos restantes pendientes. | [Revisión y límites del ajuste de foco](../docs/revision-android-CL03c-codex.md). |
 | T14 | F5 | Homologar en teléfono ARM64 físico y actualización de APK. | Instalación, pausa, reinicio, restauración y firma estable. |
 | T15 | F6 | Integrar identidad real y autorización/entrega de claves por dispositivo. | OIDC/HTTPS real, alta y revocación verificadas. |
-| T16 | F6 | Cerrar sincronización y conflictos desde clientes reales. | Dos equipos, offline, reintento y resolución sin pérdida. |
-| T17 | F6 | Completar operación y recuperación del servicio. | Migraciones, respaldo, restauración, límites y fallos de red. |
+| T16 | F6 | Cerrar sincronización/conflictos reales y detectar historiales divergentes tras restauración antigua. | Dos equipos, offline y reintento; [C13: defecto de checkpoint reproducido en SQL](../docs/revision-claude-C13.md). |
+| T17 | F6 | CL04/05/07 verificadas por Codex: respaldo, límite por identidad y corte de escritura; operación completa pendiente. | [C13](../docs/revision-claude-C13.md): 7 bloques por modo; migraciones con datos y protocolo tras restauración pendientes. |
 | T18 | F7 | Cerrar concesión de lectura por elemento y destinatario. | Acceso cruzado y ausencia de escritura. |
 | T19 | F7 | Verificar revocación/vencimiento en recorrido remoto completo. | Propietario/API/invitado con equipos distintos. |
 | T20 | F8 | Completar auditoría local y catálogo con cancelación/rendimiento. | Catálogo grande, privacidad y ausencia de mutaciones. |
@@ -29,7 +29,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T23 | F9 | Implementar passkeys de acceso a EYRAX. | Origen, desafío, presencia, recuperación y revocación. |
 | T24 | F9 | Definir e implementar capacidades reales de passkeys externas. | Matriz de plataformas y pruebas por capacidad declarada. |
 | T25 | F10 | Completar Opera estándar y Opera GX con conector instalado. | Emparejamiento, origen, navegación y bloqueo/revocación. |
-| T26 | F10 | Homologar navegadores adicionales del alcance inicial. | Evidencia separada por navegador y versión. |
+| T26 | F10 | DOM/popup Edge y Chrome verificados en C13; homologación de extensión instalada pendiente. | [C13](../docs/revision-claude-C13.md); sin host/permisos reales en Chrome. |
 | T27 | F11 | Completar importación/exportación por proveedor sin dependencia externa. | Formatos, duplicados, límites, error y reversibilidad. |
 | T28 | F11 | Cerrar conectores adicionales solo con alcance/permisos definidos. | Desconexión preserva bóveda; sin secretos transmitidos por defecto. |
 | T29 | F12 | Verificada en este equipo: instalación A → B → desinstalación. | [Hash de carga útil NSIS, registro y bóveda intacta/reabrible](../docs/verificacion-ciclo-instalador.md). |

@@ -1,11 +1,13 @@
-"""Synthetic HTTPS DOM in Edge; no extension, host, vault or external requests."""
+"""Synthetic HTTPS DOM in Edge (or EYRAX_BROWSER_CHANNEL); no extension, host, vault or external requests."""
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent
 fixture = '<!doctype html><form action="/login" method="post"><input autocomplete="username"><input type="password" autocomplete="current-password"><button>Entrar</button></form>'
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel='msedge', headless=True)
+    browser = p.chromium.launch(channel=os.environ.get('EYRAX_BROWSER_CHANNEL', 'msedge'), headless=True)
+    print('Navegador:', browser.browser_type.name, os.environ.get('EYRAX_BROWSER_CHANNEL', 'msedge'), browser.version)
     page = browser.new_page()
     def route(request):
         name = request.request.url.rsplit('/', 1)[-1]
@@ -74,4 +76,4 @@ with sync_playwright() as p:
     assert page.evaluate('(t)=>api.writeApprovedForm(expected,Date.now()-1,t,credential)', target) is False
     assert page.evaluate("()=>api.inspectForm('https://other.invalid')") is None
     browser.close()
-print('PASS: real Edge DOM, explicit login fields, no submit, hostile form mutations and expiry; no native/browser-extension integration')
+print('PASS: real browser DOM, explicit login fields, no submit, hostile form mutations and expiry; no native/browser-extension integration')
