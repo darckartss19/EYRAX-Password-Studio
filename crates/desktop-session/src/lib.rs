@@ -4,6 +4,8 @@ pub mod browser_channel;
 pub mod browser_requests;
 mod comparison;
 pub mod native_messaging;
+#[cfg(feature = "qr")]
+pub mod qr;
 pub use comparison::{Comparison, ComparisonRow, ComparisonSide, ResolutionReview};
 pub use eyrax_vault::resolution::{Choice, Side};
 mod sync;

@@ -1,16 +1,21 @@
 """Development renderer only. Chromium APIs mocked; no vault or credentials."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+import tempfile
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parent
+# Las capturas versionadas son de Edge; otro navegador no debe sobrescribirlas.
+shots = Path(os.environ['EYRAX_SHOTS']) if 'EYRAX_SHOTS' in os.environ else root if os.environ.get('EYRAX_BROWSER_CHANNEL', 'msedge') == 'msedge' else Path(tempfile.mkdtemp(prefix='eyrax-popup-'))
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='msedge', headless=True)
+        browser = p.chromium.launch(channel=os.environ.get('EYRAX_BROWSER_CHANNEL', 'msedge'), headless=True)
+        print('Navegador:', browser.browser_type.name, os.environ.get('EYRAX_BROWSER_CHANNEL', 'msedge'), browser.version)
         page = browser.new_page(viewport={'width': 380, 'height': 650}, reduced_motion='reduce')
         page.set_default_timeout(2000)
         page.clock.install()
@@ -61,7 +66,7 @@ try:
         expect(page.locator('#form-status')).to_contain_text('Formulario revisado')
         verify.click()
         expect(page.locator('#status')).to_contain_text('Contexto revisado')
-        page.screenshot(path=str(root / 'popup-prueba-edge.png'), full_page=True)
+        page.screenshot(path=str(shots / 'popup-prueba-edge.png'), full_page=True)
         page.evaluate('window.changed=true')
         verify.click()
         expect(verify).to_be_disabled()
@@ -83,7 +88,7 @@ try:
         page.locator('#pairing-submit').click()
         expect(page.locator('#pairing-input')).to_have_value('')
         expect(page.locator('#pairing-status')).to_contain_text('Canal local autenticado')
-        page.screenshot(path=str(root / 'popup-emparejamiento-edge.png'), full_page=True)
+        page.screenshot(path=str(shots / 'popup-emparejamiento-edge.png'), full_page=True)
         assert page.evaluate('window.pairingFieldWasEmpty')
         page.evaluate("window.hostMode='missing'")
         page.locator('#pairing-input').fill('paquete-ficticio-sin-claves')
@@ -98,7 +103,7 @@ try:
         review.click()
         inspect.click()
         expect(page.locator('#form-status')).to_contain_text('Formulario revisado')
-        page.screenshot(path=str(root / 'popup-host-edge.png'), full_page=True)
+        page.screenshot(path=str(shots / 'popup-host-edge.png'), full_page=True)
         page.clock.fast_forward(31000)
         expect(inspect).to_be_disabled()
         expect(verify).to_be_disabled()
@@ -144,7 +149,7 @@ try:
         expect(page.locator('#pairing-status')).to_contain_text('No se pudo enviar')
         assert page.evaluate('window.nativeCallCount') == calls_before_navigation
         expect(page.locator('#pairing-input')).to_have_value('')
-        page.screenshot(path=str(root / 'popup-solicitud-edge.png'), full_page=True)
+        page.screenshot(path=str(shots / 'popup-solicitud-edge.png'), full_page=True)
         page.goto(f'http://127.0.0.1:{server.server_port}/popup.html')
         page.locator('#open-review-window').click()
         expect(page.locator('#review-window-status')).to_contain_text('Ventana de revisión abierta')
@@ -163,7 +168,7 @@ try:
         expect(page.locator('#pairing-status')).to_contain_text('Solicitud enviada')
         page.evaluate("dispatchEvent(new Event('blur'))")
         expect(page.locator('#request-cancel')).to_be_enabled()
-        page.screenshot(path=str(root / 'ventana-revision-edge.png'), full_page=True)
+        page.screenshot(path=str(shots / 'ventana-revision-edge.png'), full_page=True)
         expect(page.locator('#request-collect')).to_be_enabled()
         page.locator('#pairing-input').fill('paquete-ficticio-sin-claves')
         page.locator('#request-collect').click(timeout=1500)
@@ -195,7 +200,7 @@ try:
         expect(page.locator('#review')).to_be_disabled()
         expect(page.locator('#review-window-status')).to_contain_text('Referencia de origen no válida')
         browser.close()
-    print('PASS: Edge renderer, keyboard, success, navigation rejection, retry; browser APIs MOCKED')
+    print('PASS: real renderer, keyboard, success, navigation rejection, retry; browser APIs MOCKED')
 finally:
     server.shutdown()
     server.server_close()

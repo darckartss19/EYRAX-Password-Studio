@@ -780,6 +780,7 @@ function invalidateTotpUriReview() {
   $("totp-uri-save").disabled = true;
   $("totp-uri-details").replaceChildren();
   $("totp-uri-details").hidden = true;
+  $("totp-uri-source").textContent = "";
 }
 function updateTotpUriApproval() {
   $("totp-uri-save").disabled = busy || !reviewedTotpUri || reviewedTotpUri !== $("totp-uri").value || !$("totp-uri-confirmed").checked;
@@ -800,6 +801,23 @@ $("totp-uri-dialog").addEventListener("close", () => {
 });
 $("totp-uri").addEventListener("input", invalidateTotpUriReview);
 $("totp-uri-confirmed").addEventListener("change", updateTotpUriApproval);
+$("totp-uri-qr").addEventListener("click", () => {
+  invalidateTotpUriReview();
+  const epoch = totpUriEpoch;
+  const request = { action: "read_totp_qr", id: totpUriEntry };
+  run(async () => {
+    let reply;
+    try {
+      reply = await call(request);
+      if (epoch !== totpUriEpoch || !$("totp-uri-dialog").open) return;
+      if (reply.kind === "cancelled") { $("totp-uri-source").textContent = "Selección cancelada. No se guardó ninguna configuración."; return; }
+      if (reply.kind !== "totp_qr") throw new Error("No se pudo leer el QR TOTP.");
+      $("totp-uri").value = reply.value.value;
+      $("totp-uri-source").textContent = "PNG leído en este equipo. Pulsa Revisar configuración antes de guardar.";
+      $("totp-uri-review").focus();
+    } finally { if (reply?.kind === "totp_qr") reply.value.value = ""; }
+  }).then(updateTotpUriApproval);
+});
 $("totp-uri-review").addEventListener("click", () => {
   invalidateTotpUriReview();
   const epoch = totpUriEpoch;

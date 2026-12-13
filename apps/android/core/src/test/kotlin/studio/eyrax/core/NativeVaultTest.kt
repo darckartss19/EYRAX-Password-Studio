@@ -6,6 +6,31 @@ import kotlin.test.*
 
 class NativeVaultTest {
     @Test
+    fun realUriReviewRequiresApprovalAndPersistsWithoutReturningTheSeed() = withVault { vault, _ ->
+        val master = "synthetic-kotlin-uri-master".encodeToByteArray()
+        val uri = "otpauth://totp/Example%3Aalice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example".encodeToByteArray()
+        try {
+            vault.create("uri.eyrax", master)
+            val id = vault.addLogin("Synthetic URI", "alice", "https://example.invalid", "synthetic-password".encodeToByteArray())
+            val before = vault.summary().revision
+            val review = vault.reviewTotpUri(id, uri)
+            assertEquals("alice", review.account); assertEquals("Example", review.issuer)
+            assertEquals("SHA-1", review.algorithm); assertEquals(6u, review.digits); assertEquals(30u, review.period)
+            assertFalse(review.toString().contains("GEZDGNBV"))
+            assertEquals(before, vault.summary().revision)
+            assertFailsWith<MobileException> { vault.configureTotpUri(id, uri, false) }
+            assertFailsWith<MobileException> { vault.reviewTotpUri(id, byteArrayOf(-1)) }
+            assertEquals(before, vault.summary().revision)
+            vault.configureTotpUri(id, uri, true)
+            assertContentEquals("287082".encodeToByteArray(), vault.totpAt(id, 59u).value)
+            vault.save("uri-configured.eyrax"); vault.lock(false); vault.open("uri-configured.eyrax", master)
+            assertContentEquals("287082".encodeToByteArray(), vault.totpAt(id, 59u).value)
+            vault.lock(false)
+            assertFailsWith<MobileException> { vault.reviewTotpUri(id, uri) }
+        } finally { master.fill(0); uri.fill(0) }
+    }
+
+    @Test
     fun realTotpRequiresConfirmationPersistsAndStaysPrivate() = withVault { vault, _ ->
         val master = "fictitious-kotlin-totp-master".encodeToByteArray()
         val seed = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ".encodeToByteArray()

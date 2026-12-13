@@ -84,6 +84,10 @@ Un hilo Rust revisa el plazo cada segundo y el handler lo comprueba antes de ace
 
 ## Pruebas
 
+Para producir el [instalador MSVC de ensayo](../../docs/verificacion-instalador-msvc.md), usar `build-installer-test-windows.ps1` con un destino nuevo y claves de prueba fuera del repositorio. La herramienta compila en una copia separada, genera NSIS y su firma de actualización, y exige verificar firma/versión y rechazo de bytes alterados antes de emitir el recibo. No instala ni publica el paquete; no es un procedimiento de firma de producción.
+
+La característica opcional `signed-updates` incorpora la [verificación offline de firmas del actualizador oficial](../../docs/verificacion-actualizador-firmas.md) y un [backend de descarga limitada desde GitLab](../../docs/verificacion-descarga-gitlab.md). No registra ese flujo en la aplicación normal ni activa instalaciones. Pruebas adicionales: `cargo test --locked --manifest-path apps/tauri/src-tauri/Cargo.toml --features signed-updates`.
+
 `cargo test --locked -p eyrax-desktop-session`: ciclo de archivos reales cifrados, clave incorrecta, bloqueo con cambios, rechazo de sobrescritura, ausencia de contraseñas en lista y propuestas con aprobación.
 
 `cargo test --locked --manifest-path apps/tauri/src-tauri/Cargo.toml`: pruebas del manejador registrado y la resolución de permisos mediante MockRuntime de Tauri. Ejercitan peticiones serializadas de edición, organización, papelera y restauración contra una sesión cifrada real; comprueban origen remoto, ventana distinta y solicitudes inválidas. No abren WebView2 ni los selectores nativos.

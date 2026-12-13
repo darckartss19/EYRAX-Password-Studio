@@ -23,6 +23,7 @@ $sock.Stop()
 try {
  # Do not let daemon-inherited stdout keep the PowerShell pipeline open.
  $start=Start-Process -FilePath "$b/pg_ctl.exe" -ArgumentList "-D `"$d/data`" -l `"$d/server.log`" -o `"-h 127.0.0.1 -p $port`" -w start" -WindowStyle Hidden -RedirectStandardOutput "$d/start.out" -RedirectStandardError "$d/start.err" -PassThru
+ $null=$start.Handle # Windows PowerShell 5.1 only reports ExitCode if the handle was opened before exit.
  if(!$start.WaitForExit(30000)){throw 'PostgreSQL no terminó el arranque dentro del plazo.'}
  if($start.ExitCode -ne 0){throw 'No se pudo iniciar PostgreSQL; revisa start.err en la carpeta de prueba.'}
  $env:PGHOST='127.0.0.1'

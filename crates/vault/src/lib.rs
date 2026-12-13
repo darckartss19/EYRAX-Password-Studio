@@ -6,6 +6,8 @@ pub mod import;
 mod protected_session;
 pub mod resolution;
 pub mod share;
+#[cfg(test)]
+mod storage_tests;
 pub mod sync_envelope;
 pub mod sync_http;
 pub mod sync_transfer;
@@ -392,6 +394,14 @@ fn write_verified_file(
     temp.write_all(bytes)?;
     temp.as_file().sync_all()?;
     verify(temp.as_file_mut())?;
+    temp.as_file_mut().rewind()?;
+    let mut written = Vec::new();
+    temp.as_file_mut()
+        .take((bytes.len() as u64).saturating_add(1))
+        .read_to_end(&mut written)?;
+    if written.as_slice() != bytes {
+        return Err(Error::Storage(std::io::ErrorKind::InvalidData.into()));
+    }
     temp.persist_noclobber(path)
         .map_err(|failure| failure.error)?;
     Ok(())

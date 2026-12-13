@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Npgsql;
@@ -51,12 +52,14 @@ builder.Services.AddAuthorization(options => options.AddPolicy("ManageDevices", 
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = 429;
-    options.AddFixedWindowLimiter("sync", settings =>
-    {
-        settings.PermitLimit = 120;
-        settings.Window = TimeSpan.FromMinutes(1);
-        settings.QueueLimit = 0;
-    });
+    // Authorization runs first, so "sub" is verified; one subject must not exhaust another's limit.
+    options.AddPolicy("sync", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirstValue("sub") ?? "", _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 120,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        }));
 });
 builder.Services.AddProblemDetails();
 var app = builder.Build();

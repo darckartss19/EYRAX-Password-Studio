@@ -173,6 +173,9 @@ enum DesktopAction {
         digits: Digits,
         period: Period,
     },
+    ReadTotpQr {
+        id: u64,
+    },
     ReviewTotpUri {
         id: u64,
         uri: String,
@@ -277,6 +280,7 @@ enum Reply {
     History(Vec<u64>),
     Totp(TotpOutput),
     TotpUriReview(eyrax_desktop_session::TotpUriReview),
+    TotpQr(SecretOutput),
     Audit(Vec<AuditRow>),
     Shared(SharedEntry),
     ShareRevoked,
@@ -285,6 +289,29 @@ enum Reply {
         summary: Summary,
         report: ImportReport,
     },
+}
+
+fn read_totp_qr(
+    session: &Session,
+    id: u64,
+    path: &std::path::Path,
+) -> Result<SecretOutput, String> {
+    if !session
+        .summary()
+        .map_err(|error| error.to_string())?
+        .entries
+        .iter()
+        .any(|entry| entry.id == id)
+    {
+        return Err("Selecciona una entrada activa para leer el QR.".into());
+    }
+    let uri = eyrax_desktop_session::qr::read_totp_png(path).map_err(|error| error.to_string())?;
+    session
+        .review_totp_uri(id, &uri)
+        .map_err(|error| error.to_string())?;
+    Ok(SecretOutput {
+        value: uri.to_string(),
+    })
 }
 
 fn validate_access_master(master: &str) -> Result<(), String> {
@@ -676,6 +703,13 @@ async fn dispatch(
                 digits,
                 period,
             } => session.configure_totp(*id, seed, *algorithm, *digits, *period),
+            DesktopAction::ReadTotpQr { id } => {
+                if !session.summary().map_err(|error| error.to_string())?.entries.iter().any(|entry| entry.id == *id) {
+                    return Err("Selecciona una entrada activa para leer el QR.".into());
+                }
+                let Some(path) = rfd::FileDialog::new().set_title("Leer un QR TOTP desde PNG").add_filter("Imagen PNG", &["png"]).pick_file() else { return Ok(Reply::Cancelled); };
+                return read_totp_qr(&session, *id, &path).map(Reply::TotpQr);
+            }
             DesktopAction::ReviewTotpUri { id, uri } => {
                 return session.review_totp_uri(*id, uri).map(Reply::TotpUriReview).map_err(|error| error.to_string());
             }

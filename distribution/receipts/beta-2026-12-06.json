@@ -1,0 +1,17 @@
+{
+  "project": "https://gitlab.com/eyrax-group/eyrax-password-studio",
+  "artifacts": [
+    {
+      "sha256": "50BAECAC6AE7198DFDC59DA30DB06FE368065F119D3FA71A39407FBAC1CF0150",
+      "version": "0.1.0",
+      "file": "EYRAX-tauri-qr-png-prueba-2026-12-06-gnu-windows-x64.zip",
+      "platform": "windows-x86_64"
+    },
+    {
+      "sha256": "431184E32ACA9988A9BECBA965C7CD8269F73B2CE3C0EC26DAC6F985A08510B9",
+      "version": "0.1.11-local",
+      "file": "EYRAX-Android-local-v0.1.11-debug.apk",
+      "platform": "android"
+    }
+  ]
+}

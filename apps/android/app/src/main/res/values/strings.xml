@@ -22,6 +22,7 @@
     </plurals>
     <string name="confirm_totp_configuration">He revisado los datos del autenticador.</string>
     <string name="confirm_totp_removal">Entiendo que debo conservar otro método de acceso.</string>
+    <string name="totp_uri_review">Proveedor: %1$s\nCuenta: %2$s\nAlgoritmo: %3$s\nDígitos: %4$s\nPeriodo: %5$s s</string>
     <string name="show_totp_code">Mostrar código</string>
     <string name="totp_configured">Autenticador guardado. Guarda una copia para conservar el cambio.</string>
     <string name="totp_removed">Autenticador retirado de esta copia. Los respaldos anteriores se conservan.</string>

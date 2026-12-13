@@ -75,6 +75,15 @@ pub struct MobileTotpCode {
 }
 
 #[derive(Debug, uniffi::Record)]
+pub struct MobileTotpUriReview {
+    pub account: String,
+    pub issuer: String,
+    pub algorithm: String,
+    pub digits: u32,
+    pub period: u32,
+}
+
+#[derive(Debug, uniffi::Record)]
 pub struct MobilePendingProposal {
     pub entry_id: u64,
     pub revision: u64,
@@ -335,6 +344,46 @@ impl MobileVault {
                     })
                     .collect()
             })
+        })
+    }
+
+    pub fn review_totp_uri(
+        &self,
+        id: u64,
+        uri: Vec<u8>,
+    ) -> Result<MobileTotpUriReview, MobileError> {
+        let uri = Zeroizing::new(uri);
+        let text = std::str::from_utf8(&uri).map_err(|_| MobileError::Operation {
+            reason: "La configuración TOTP debe ser texto UTF-8 válido.".into(),
+        })?;
+        self.run(true, |session| {
+            session
+                .review_totp_uri(id, text)
+                .map(|review| MobileTotpUriReview {
+                    account: review.account,
+                    issuer: review.issuer,
+                    algorithm: review.algorithm.into(),
+                    digits: review.digits.into(),
+                    period: review.period.into(),
+                })
+        })
+    }
+
+    pub fn configure_totp_uri(
+        &self,
+        id: u64,
+        uri: Vec<u8>,
+        confirmed: bool,
+    ) -> Result<(), MobileError> {
+        let uri = Zeroizing::new(uri);
+        let text = std::str::from_utf8(&uri).map_err(|_| MobileError::Operation {
+            reason: "La configuración TOTP debe ser texto UTF-8 válido.".into(),
+        })?;
+        self.run(true, |session| {
+            if session.pending_proposal()?.is_some() {
+                return Err(SessionError::PendingProposal);
+            }
+            session.configure_totp_uri(id, text, confirmed)
         })
     }
 

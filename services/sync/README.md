@@ -59,3 +59,21 @@ El cliente Rust tiene transporte HTTPS de lectura y escritura. `PreparedPush` pe
 El núcleo Rust implementa el [sobre cifrado v1](../../contracts/sync-envelope-v1.md), la validación de páginas JSON y la aplicación de instantáneas verificadas a un archivo nuevo. El receptor guarda la revisión local, la revisión remota y el identificador de la bóveda dentro de la misma carga cifrada. Al reabrir, rechaza un punto anterior o distinto y conserva los cambios locales sin sincronizar. Este punto es local a cada réplica y se omite en sobres de sincronización. Cinco pruebas de sincronización Rust y Clippy pasaron. La prueba de reanudación aplica dos respuestas JSON consecutivas y vuelve a abrir la instantánea cifrada entre ellas. Quedan pendientes el transporte, la provisión de claves y la recuperación frente al reemplazo del archivo completo por una versión anterior.
 
 Contrato independiente de invitaciones: [OpenAPI](../../contracts/shares-v1.openapi.json).
+
+La API admite 120 solicitudes por minuto para cada `sub` verificado, contadas en la memoria de cada proceso. Ver `docs/verificacion-servicio-limites.md` desde la raíz.
+
+## Respaldo y restauración
+
+1. Respaldar con un administrador: `pg_dump -Fc -n eyrax_sync -f ARCHIVO`. El archivo contiene sobres cifrados y también identificadores de propietarios, dispositivos y destinatarios: guardarlo con acceso restringido. No incluye roles ni contraseñas.
+2. En una instancia nueva, crear `eyrax_sync_owner`, `eyrax_sync_api`, `eyrax_sync_device_admin` y `eyrax_sync_shares` como `NOLOGIN`, sin aplicar las migraciones.
+3. Restaurar con `pg_restore --exit-on-error --single-transaction -d BASE ARCHIVO`.
+4. Con la API todavía detenida, cerrar lo que el respaldo pueda haber revivido:
+
+```sql
+UPDATE eyrax_sync.devices SET revoked_at = now() WHERE revoked_at IS NULL;
+UPDATE eyrax_sync.shares SET revoked_at = now() WHERE revoked_at IS NULL;
+```
+
+5. Crear los usuarios de conexión con sus membresías, iniciar la API y dar de alta los dispositivos con identificadores nuevos. Las copias compartidas se publican otra vez.
+
+Restaurar un respaldo antiguo pierde las operaciones posteriores. Un cliente que ya las había recibido puede quedar divergente sin aviso cuando el servidor alcance otra vez su número de revisión; el cierre anterior no lo corrige. Conservar las bóvedas locales y compararlas antes de seguir. Ensayo: `node backup.test.mjs BIN_POSTGRESQL CARPETA_TRABAJO`. Detalle en `docs/verificacion-servicio-respaldo-restauracion.md` desde la raíz.

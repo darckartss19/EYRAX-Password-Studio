@@ -1,6 +1,87 @@
 use eyrax_mobile::MobileVault;
 
 #[test]
+fn mobile_uri_review_is_private_and_only_approved_configuration_persists() {
+    let folder = tempfile::tempdir().unwrap();
+    let mobile = MobileVault::new(folder.path().to_string_lossy().into_owned()).unwrap();
+    let master = b"synthetic-mobile-uri-master".to_vec();
+    mobile.create("uri.eyrax".into(), master.clone()).unwrap();
+    let id = mobile
+        .add_login(
+            "Synthetic".into(),
+            "alice".into(),
+            "https://example.invalid".into(),
+            b"synthetic-password".to_vec(),
+        )
+        .unwrap();
+    let uri =
+        b"otpauth://totp/Example%3Aalice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example"
+            .to_vec();
+    let revision = mobile.summary().unwrap().revision;
+    let review = mobile.review_totp_uri(id, uri.clone()).unwrap();
+    assert_eq!(review.account, "alice");
+    assert_eq!(review.issuer, "Example");
+    assert_eq!(review.algorithm, "SHA-1");
+    assert_eq!(review.digits, 6);
+    assert_eq!(review.period, 30);
+    assert!(!format!("{review:?}").contains("GEZDGNBV"));
+    assert_eq!(mobile.summary().unwrap().revision, revision);
+    assert!(mobile.configure_totp_uri(id, uri.clone(), false).is_err());
+    assert!(mobile.totp_at(id, 59).is_err());
+    mobile.configure_totp_uri(id, uri.clone(), true).unwrap();
+    assert_eq!(mobile.totp_at(id, 59).unwrap().value, b"287082");
+    mobile.save("configured.eyrax".into()).unwrap();
+    mobile.lock(false).unwrap();
+    mobile.open("configured.eyrax".into(), master).unwrap();
+    assert_eq!(mobile.totp_at(id, 59).unwrap().value, b"287082");
+    let bytes = std::fs::read(folder.path().join("configured.eyrax")).unwrap();
+    assert!(!bytes.windows(uri.len()).any(|window| window == uri));
+    mobile.lock(false).unwrap();
+    assert!(mobile.review_totp_uri(id, uri).is_err());
+}
+
+#[test]
+fn mobile_uri_rejects_invalid_input_and_preserves_pending_password_approval() {
+    let folder = tempfile::tempdir().unwrap();
+    let mobile = MobileVault::new(folder.path().to_string_lossy().into_owned()).unwrap();
+    mobile
+        .create("uri.eyrax".into(), b"synthetic-mobile-uri-master".to_vec())
+        .unwrap();
+    let id = mobile
+        .add_login(
+            "Synthetic".into(),
+            "".into(),
+            "".into(),
+            b"synthetic-password".to_vec(),
+        )
+        .unwrap();
+    let before = mobile.summary().unwrap().revision;
+    for uri in [
+        vec![255],
+        vec![b'A'; 4097],
+        b"otpauth://totp/Wrong:alice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Example"
+            .to_vec(),
+    ] {
+        assert!(mobile.review_totp_uri(id, uri.clone()).is_err());
+        assert!(mobile.configure_totp_uri(id, uri, true).is_err());
+        assert_eq!(mobile.summary().unwrap().revision, before);
+    }
+    let uri = b"otpauth://totp/alice?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ".to_vec();
+    assert!(mobile.review_totp_uri(id + 100, uri.clone()).is_err());
+    mobile
+        .propose_replacement(id, b"synthetic-proposal".to_vec())
+        .unwrap();
+    let pending = mobile.pending_proposal().unwrap().unwrap();
+    mobile.review_totp_uri(id, uri.clone()).unwrap();
+    assert!(mobile.configure_totp_uri(id, uri, true).is_err());
+    assert_eq!(
+        mobile.pending_proposal().unwrap().unwrap().revision,
+        pending.revision
+    );
+    assert_eq!(mobile.reveal(id).unwrap(), b"synthetic-password");
+}
+
+#[test]
 fn mobile_creation_writes_a_reopenable_file_and_rejects_short_master_without_a_file() {
     let folder = tempfile::tempdir().unwrap();
     let mobile = MobileVault::new(folder.path().to_string_lossy().into_owned()).unwrap();

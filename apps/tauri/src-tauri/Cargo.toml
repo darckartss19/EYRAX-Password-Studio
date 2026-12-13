@@ -4,9 +4,14 @@ version = "0.1.0"
 edition = "2021"
 publish = false
 
+[[example]]
+name = "verify-signed-installer"
+required-features = ["signed-updates"]
+
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
+signed-updates = ["dep:tauri-plugin-updater", "dep:reqwest", "dep:tokio", "dep:rustls"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -14,11 +19,18 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 rfd = "0.18"
-eyrax-desktop-session = { path = "../../../crates/desktop-session" }
+eyrax-desktop-session = { path = "../../../crates/desktop-session", features = ["qr"] }
 serde = { version = "1", features = ["derive"] }
 zeroize = { version = "1", features = ["derive"] }
+tauri-plugin-updater = { version = "=2.14.1", default-features = false, features = ["rustls-tls", "zip"], optional = true }
+reqwest = { version = "0.13", default-features = false, optional = true }
+serde_json = "1"
+tokio = { version = "1", features = ["time", "macros"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"], optional = true }
 
 [dev-dependencies]
 tauri = { version = "2", features = ["test"] }
-serde_json = "1"
 tempfile = "3"
+base64 = "0.23"
+rcgen = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
