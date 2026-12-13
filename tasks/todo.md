@@ -13,7 +13,7 @@ Responsables: Codex y Claude según [reparto vigente](plan-conjunto.md). Referen
 | T07 | F2 | Verificar bloqueo, suspensión, cierre y recuperación de cambios. | Reloj real, pausa del sistema y fallos de proceso. |
 | T08 | F3 | Completar políticas, lotes y modo memorable del generador. | Reglas y límites; entropía sin contar referencias personales. |
 | T09 | F3 | Cerrar propuestas/confirmación/guardado en escritorio y móvil. | Cancelación, obsolescencia, reanudación y aprobación nativa. |
-| T10 | F4 | Cerrar respaldo y recuperación gráfica sin sobrescritura. | Frase errónea, archivo alterado y destinos existentes. |
+| T10 | F4 | Renderer y motor comprobados por separado en C11; recorrido integrado Tauri con selectores nativos pendiente. | [C11: discrepancias, cancelación, frases, copia alterada y destino existente](../docs/verificacion-formulario-recuperacion-C11.md). |
 | T11 | F4 | Validar USB real y restauración en otro equipo. | Retirada de unidad, dos copias y pérdida del equipo original. |
 | T12 | F5 | APK experimental CL03-c incorpora núcleo posterior a C06; nueva versión de distribución inequívoca pendiente. | [Hashes, firma debug y ABI cotejados](../docs/revision-android-CL03c-codex.md); teléfono físico en T14. |
 | T13 | F5 | URI y recreación/rotación/Home: 8/8 en API 26 y 36 en CL03-c; muerte real de proceso, QR/documentos restantes pendientes. | [Revisión y límites del ajuste de foco](../docs/revision-android-CL03c-codex.md). |
